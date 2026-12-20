@@ -103,3 +103,20 @@ A public dataset result does not establish performance on Moldovan farms. Local 
 6. Replace abstract placeholders with actual methods and measured results.
 7. Verify Moldova-specific cost assumptions and competition rules.
 8. Prepare the poster, presentation, and defense using the real results.
+
+
+## Additional research and competition materials
+- [Economic methodology and ROI assumptions](docs/ROI_METHOD.md)
+- [Abstract draft](docs/ABSTRACT_TEMPLATE.md) — placeholders must be completed with actual results.
+- [Dated laboratory logbook template](docs/LOGBOOK_TEMPLATE.md)
+- [Competition compliance checklist](docs/COMPETITION_CHECKLIST.md)
+- [Defense notes](docs/DEFENSE_NOTES.md)
+- [References and AI assistance register](docs/REFERENCES.md)
+
+Generate a comparison CSV from completed model evaluation and benchmark artifacts with:
+
+```bash
+python -m agroedge.compare --artifacts artifacts
+```
+
+The economic arithmetic can be imported from `agroedge.economics`; it validates input ranges and accounts for scouting and other incremental costs. Its output remains a scenario estimate, not measured farm savings.
