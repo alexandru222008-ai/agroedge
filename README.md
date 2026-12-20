@@ -38,7 +38,13 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## 5. Dataset
+## 5. One-click cloud training (recommended)
+
+Open [the AgroEdge Google Colab training notebook](https://colab.research.google.com/github/alexandru222008-ai/aquaguards/blob/main/notebooks/AgroEdge_Train_and_Evaluate.ipynb), select **Runtime → Change runtime type → GPU**, then run the cells from top to bottom. It downloads the public PlantVillage dataset, creates group-aware train/validation/test partitions, trains all three architectures, evaluates the held-out test set, and packages the generated artifacts for download. Training can take several hours and depends on Colab GPU availability. The notebook does not upload model artifacts or datasets to this repository.
+
+The dataset is listed as CC BY-SA 3.0 on Hugging Face. Review its terms and cite the original paper before using results in a competition submission. Results apply to PlantVillage only; they do not establish performance on Moldovan farms.
+
+## 6. Dataset
 
 The pipeline expects one folder per class:
 
@@ -61,7 +67,7 @@ python -m agroedge.prepare_data --input data/images --output data/splits --seed 
 
 Review the generated manifest. If metadata permits, split by plant, plot, or collection source to reduce leakage; the included splitter is image-level and does not perform group-aware splitting. Disclose this limitation if random image splitting is used.
 
-## 6. Train and evaluate
+## 7. Train and evaluate
 
 ```bash
 python -m agroedge.train --split data/splits --model mobilenet_v3_small --epochs 15
@@ -76,7 +82,7 @@ python -m agroedge.compare --artifacts artifacts
 
 Select models using validation results only; use the held-out test set only for final reporting. Report per-class precision/recall/F1, accuracy, confusion matrix, sample counts, software versions, and hardware. The bootstrap interval resamples individual images, not plant/plot groups, so it may understate uncertainty when observations are clustered.
 
-## 7. Benchmark and run the app
+## 8. Benchmark and run the app
 
 ```bash
 python -m agroedge.benchmark --checkpoint artifacts/mobilenet_v3_small/best.pt --runs 120
@@ -87,17 +93,17 @@ The benchmark compares FP32 and dynamic quantization of supported Linear layers 
 
 The app loads the local MobileNetV3-Small checkpoint if it exists. Model scores are softmax outputs, not calibrated probabilities. The output is only a screening aid and requires human review.
 
-## 8. Economic scenario
+## 9. Economic scenario
 
 The calculator uses user-entered values: total block area, observed affected fraction, blanket-treatment fraction, and treatment cost per hectare. It displays a mathematical scenario difference. It is **not evidence of real savings** and does not establish that treatment can safely be restricted to the observed area. Obtain qualified agronomic advice and validate costs locally.
 
-## 9. Scientific integrity and responsible use
+## 10. Scientific integrity and responsible use
 
 Record dataset name, source, version, license, access date, class counts, exclusions, split seed, hardware, OS, Python/PyTorch versions, training parameters, and every experiment. Keep dated logbook entries; never backdate them.
 
 A public dataset result does not establish performance on Moldovan farms. Local external validation requires permission, independent expert labels, and a separately reported sample. Do not fabricate a confusion matrix, F1-score, ROI, field trial, or logbook entry.
 
-## 10. Competition status and required work
+## 11. Competition status and required work
 
 The repository is a software prototype and reproducibility framework. It is not a completed scientific validation. The following still require real work:
 1. Confirm eligibility, supervisor, and the 2026 research period.
@@ -111,7 +117,7 @@ The repository is a software prototype and reproducibility framework. It is not 
 
 See [docs/TEACHER_REVIEW_BRIEF.md](docs/TEACHER_REVIEW_BRIEF.md) for a concise supervisor handoff, and [docs/MOLDSEF_2027_REQUIREMENTS.md](docs/MOLDSEF_2027_REQUIREMENTS.md) for the official Mold SEF 2027 announcement and requirements summary.
 
-## 11. Tests
+## 12. Tests
 
 Run locally:
 
