@@ -109,7 +109,7 @@ The repository is a software prototype and reproducibility framework. It is not 
 7. Replace abstract placeholders with actual methods and measured results.
 8. Verify local cost assumptions and prepare the poster and presentation using real results.
 
-See [docs/MOLDSEF_2027_REQUIREMENTS.md](docs/MOLDSEF_2027_REQUIREMENTS.md) for the official Mold SEF 2027 announcement and requirements summary.
+See [docs/TEACHER_REVIEW_BRIEF.md](docs/TEACHER_REVIEW_BRIEF.md) for a concise supervisor handoff, and [docs/MOLDSEF_2027_REQUIREMENTS.md](docs/MOLDSEF_2027_REQUIREMENTS.md) for the official Mold SEF 2027 announcement and requirements summary.
 
 ## 11. Tests
 
