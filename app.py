@@ -1,9 +1,8 @@
 from pathlib import Path
-import json
-import io
 import pandas as pd
 import streamlit as st
 from PIL import Image
+from agroedge.inference import load_checkpoint, predict_image
 
 st.set_page_config(page_title="AgroEdge", page_icon="🌱", layout="wide")
 st.title("🌱 AgroEdge")
@@ -11,13 +10,16 @@ st.caption("Offline leaf-condition screening and scouting planner — research p
 
 ART = Path("artifacts")
 model_path = ART / "mobilenet_v3_small" / "best.pt"
-classes_path = ART / "mobilenet_v3_small" / "classes.json"
 
 st.warning(
-    "Research prototype only. A photo prediction is not a confirmed plant diagnosis. "
-    "Do not select or apply pesticides based only on this app. Follow product labels, "
+    "Research prototype only. Model output is a preliminary screening signal, not a confirmed "
+    "plant diagnosis. Do not choose or apply pesticides based on this app. Follow product labels, "
     "local regulations, and qualified agronomic advice."
 )
+
+@st.cache_resource(show_spinner="Loading the local model…")
+def get_model(path, modified):
+    return load_checkpoint(path)
 
 tab1, tab2, tab3 = st.tabs(["Leaf screening", "Scouting log", "Economic scenario"])
 
@@ -25,15 +27,30 @@ with tab1:
     st.subheader("Image screening")
     up = st.file_uploader("Choose a leaf image", type=["jpg", "jpeg", "png"])
     if up:
-        image = Image.open(up).convert("RGB")
-        st.image(image, caption="Uploaded image", width=360)
-        if model_path.exists() and classes_path.exists():
-            st.info("A model artifact was found. Run the command-line evaluation and verify its model card before using predictions in a study.")
-            st.error("Prediction is intentionally disabled in this starter release until a validated inference artifact and model card are added.")
-        else:
-            st.info("No trained model is installed yet. This is expected before you run the training pipeline.")
+        try:
+            image = Image.open(up).convert("RGB")
+            st.image(image, caption="Uploaded image", width=360)
+            if model_path.exists():
+                try:
+                    model, classes = get_model(str(model_path), model_path.stat().st_mtime)
+                    results = predict_image(model, classes, image, top_k=3)
+                    st.subheader("Model output — requires human review")
+                    for item in results:
+                        st.write(f"**{item['label']}** — score: {item['score']:.3f}")
+                    st.caption(
+                        "Scores are softmax outputs, not calibrated confidence or proof of disease. "
+                        "Performance on local varieties, lighting, and backgrounds may differ from "
+                        "the training dataset."
+                    )
+                    st.info("Have a qualified person verify the plant condition before taking any action.")
+                except Exception as exc:
+                    st.error(f"Could not load or run the checkpoint: {exc}")
+            else:
+                st.info("No trained model is installed yet. Train a model before using image screening.")
+        except Exception as exc:
+            st.error(f"Could not read this image: {exc}")
     else:
-        st.write("Upload a leaf photo to begin. For consistent experiments, use the same image conditions and record lighting, device, and plant/plot ID.")
+        st.write("Upload a leaf photo to begin. Record lighting, camera, crop, and plot code when collecting research images.")
 
 with tab2:
     st.subheader("Field scouting record")
@@ -75,10 +92,13 @@ with tab3:
     blanket_area = area * blanket / 100
     targeted_cost = observed_area * cost
     blanket_cost = blanket_area * cost
-    saving = max(0.0, blanket_cost - targeted_cost)
+    difference = blanket_cost - targeted_cost
     c1, c2, c3 = st.columns(3)
     c1.metric("Observed affected area", f"{observed_area:.2f} ha")
-    c2.metric("Scenario cost difference", f"{saving:.2f}")
-    pct = (saving / blanket_cost * 100) if blanket_cost else 0
+    c2.metric("Scenario cost difference", f"{difference:.2f}")
+    pct = (difference / blanket_cost * 100) if blanket_cost else 0
     c3.metric("Scenario reduction", f"{pct:.1f}%")
-    st.caption("Assumes the entered affected fraction is correctly established and that treatment is appropriate. Real-world savings require field validation; this calculation is not evidence of efficacy.")
+    st.caption(
+        "This is a mathematical scenario based on your inputs, not measured savings or proof that "
+        "treatment can safely be restricted to the observed area. Obtain agronomic advice."
+    )
