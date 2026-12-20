@@ -1,0 +1,47 @@
+# Teacher review brief — AgroEdge
+
+**Student:** Alexandru Arhirii  
+**Project:** AgroEdge — Offline Crop-Leaf Screening & Targeted Scouting Planner  
+**Proposed category:** Information Technology (software development / artificial intelligence)  
+**Repository:** https://github.com/alexandru222008-ai/aquaguards  
+**Status:** Software prototype and experiment framework; scientific validation is not yet complete.
+
+## Project concept
+
+AgroEdge is a local-first prototype for preliminary crop-leaf image screening and field scouting records. It explores whether compact image-classification models can run locally and whether model compression changes model size and CPU inference latency. It also contains an explicitly hypothetical area/cost scenario calculator.
+
+The system does not diagnose plant disease, recommend pesticides, or establish safe treatment thresholds. Any field action requires qualified agronomic assessment.
+
+## Work already present in the repository
+
+- Streamlit application with image upload, local checkpoint inference, scouting log, and scenario calculator.
+- Training pipeline for MobileNetV3-Small, ResNet18, and EfficientNet-B0.
+- Dataset manifest and train/validation/test split tooling.
+- Evaluation pipeline with accuracy, macro-F1, confusion matrix, per-class metrics, and image-level bootstrap interval.
+- CPU benchmark for FP32 versus dynamic quantization of supported Linear layers.
+- Economic calculation module with input validation and unit tests.
+- Research plan, dataset guide, architecture, references register, abstract template, logbook template, defense notes, and competition checklist.
+- GitHub Actions workflow for automated software tests.
+
+## Decisions and supervision requested
+
+1. Confirm whether the project is eligible for Mold SEF 2027 and whether the student's work began during 2026 as required by the current announcement.
+2. Confirm the appropriate category, research question, scope, and supervisor.
+3. Approve a legally usable dataset and the split/evaluation protocol.
+4. Review and supervise the actual model training, held-out testing, and benchmark.
+5. Advise whether local expert validation and locally sourced economic inputs can be obtained in time.
+6. Review the abstract, research logbook, poster, and presentation before submission.
+
+## Current scientific limitations
+
+No trained model checkpoint, dataset-derived accuracy result, field trial, locally validated economic benefit, or completed experimental logbook is claimed in this repository. These must not be inferred from the existence of code or from passing software tests. The abstract is a template and must be completed only with genuine observations.
+
+## Time-sensitive Mold SEF 2027 information
+
+The official ANCE announcement states that the event is scheduled for 15–17 January 2027, applications close on 25 December 2026, and projects must have been developed during 2026 under teacher or researcher guidance. Please verify current instructions directly:
+
+- Announcement: https://ance.gov.md/node/2075
+- Regulation: https://ance.gov.md/sites/default/files/regulament_moldsef_ordinmec_1697din2021.pdf
+- Detailed project requirements in this repository: [MOLDSEF_2027_REQUIREMENTS.md](MOLDSEF_2027_REQUIREMENTS.md)
+
+**This brief is for teacher review. It is not a claim that the project is ready for competition submission.**
