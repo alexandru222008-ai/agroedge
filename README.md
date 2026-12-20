@@ -1,30 +1,30 @@
-# AgroEdge — Offline Crop-Leaf Disease Screening & Targeted Treatment Planner
+# AgroEdge — Offline Crop-Leaf Screening & Targeted Scouting Planner
 
 **Competition track:** Infomatrix Software Development / MoldSEF Information Technology  
-**Research status:** Engineering prototype and reproducible experiment framework. No accuracy, latency, pesticide-saving, or field-performance claims are made until the experiments described below are run.
+**Research status:** Engineering prototype and reproducible experiment framework. No accuracy, latency, pesticide-saving, or field-performance claims are made until experiments are run on documented data.
 
 ## 1. Problem and research question
 
 Uniform spraying can waste inputs when only part of an orchard or vineyard is affected. AgroEdge explores whether a compact image classifier can provide an **offline preliminary leaf-condition screening aid**, and whether model compression can reduce inference cost while preserving classification quality.
 
-**Important safety boundary:** AgroEdge is not an agronomist, laboratory test, or pesticide prescription system. A photo prediction is not a confirmed diagnosis. The app never recommends a chemical or invents a dosage. Treatment decisions must follow local regulations, the product label, and qualified agronomic advice.
+**Safety boundary:** AgroEdge is not an agronomist, laboratory test, or pesticide prescription system. A photo prediction is not a confirmed diagnosis. The app never recommends a chemical or invents a dosage. Treatment decisions must follow local regulations, product labels, and qualified agronomic advice.
 
-## 2. Testable hypothesis
+## 2. Testable hypotheses
 
-H1: *For the same training split and evaluation set, post-training dynamic quantization of the selected CPU model will reduce serialized model size and median inference latency compared with its FP32 baseline, while reducing macro-F1 by no more than 0.03.*
+- H1: Post-training dynamic quantization of supported Linear layers will reduce serialized state-dict size and median CPU inference latency compared with FP32, while reducing macro-F1 by no more than 0.03. This must be tested; it is not guaranteed.
+- H2: A location-aware scouting workflow that records confirmed affected plots can support an area-based scenario estimate. Real savings must be measured in a field study and are not assumed by the calculator.
 
-H2: *A location-aware scouting workflow that records only confirmed affected trees/plots can reduce the estimated treated area compared with a whole-block treatment scenario. The actual percentage must be measured from field observations; it is not assumed in advance.*
+## 3. Included features
 
-## 3. What is included
+- Streamlit prototype with local checkpoint inference, scouting CSV, and transparent area/cost scenario calculator.
+- Training pipelines for MobileNetV3-Small, ResNet18, and EfficientNet-B0.
+- Dataset manifest generation, evaluation metrics, confusion matrix, and per-class report.
+- FP32 vs dynamic-quantized CPU benchmark with warm-up and repeated runs.
+- Research plan, dataset guide, logbook, abstract template, architecture, references, and defense checklist.
 
-- Offline-capable Streamlit prototype for image screening and scouting records.
-- Training pipeline for three comparable pretrained image architectures: MobileNetV3-Small, ResNet18, and EfficientNet-B0.
-- Dataset split manifest generation, class-balanced metrics, confusion matrix, per-class report.
-- FP32 vs dynamic-quantized CPU benchmark with repeated runs.
-- CSV export for field scouting and a transparent area-based scenario calculator.
-- Research plan, experiment protocol, logbook template, abstract template, and poster/presentation checklist.
+## 4. Setup
 
-## 4. Quick start
+Use Python 3.10 or newer. In a terminal opened in the repository:
 
 ```bash
 python -m venv .venv
@@ -33,111 +33,73 @@ python -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
 
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Download and prepare a dataset for which you have permission to use it. The pipeline expects:
+## 5. Dataset
+
+The pipeline expects one folder per class:
 
 ```text
 data/
   images/
-    class_name_1/
+    healthy/
       image001.jpg
-    class_name_2/
+    disease_class/
       image002.jpg
 ```
 
-Create a deterministic split:
+Read [docs/DATASET_GUIDE.md](docs/DATASET_GUIDE.md) first. Confirm the dataset license and citation in [docs/REFERENCES.md](docs/REFERENCES.md). Do not commit restricted datasets. The `data/` and `artifacts/` directories are gitignored.
+
+Create a deterministic image-level split:
 
 ```bash
 python -m agroedge.prepare_data --input data/images --output data/splits --seed 42
 ```
 
-Train one or more models:
+Review the generated manifest. If metadata permits, split by plant, plot, or collection source to reduce leakage; the starter splitter is image-level and does not perform group-aware splitting. Disclose this limitation if random image splitting is used.
+
+## 6. Train and evaluate
 
 ```bash
 python -m agroedge.train --split data/splits --model mobilenet_v3_small --epochs 15
 python -m agroedge.train --split data/splits --model resnet18 --epochs 15
 python -m agroedge.train --split data/splits --model efficientnet_b0 --epochs 15
-```
 
-Evaluate a checkpoint:
-
-```bash
 python -m agroedge.evaluate --split data/splits --checkpoint artifacts/mobilenet_v3_small/best.pt
 ```
 
-Benchmark FP32 and quantized CPU inference:
+Repeat for each architecture. Select models using validation results only; use the held-out test set only for final reporting. The primary metric is macro-F1. Also report per-class precision/recall/F1, accuracy, confusion matrix, sample counts, software versions, and hardware.
+
+## 7. Benchmark and run the app
 
 ```bash
 python -m agroedge.benchmark --checkpoint artifacts/mobilenet_v3_small/best.pt --runs 120
-```
-
-Run the prototype:
-
-```bash
 streamlit run app.py
 ```
 
-The app starts in a safe **demo mode** until a trained checkpoint and class map exist. It does not label an untrained model as accurate.
+The benchmark compares FP32 and dynamic quantization of supported Linear layers only; this is **not full INT8 quantization**. It measures a synthetic input tensor, not a leaf photo. Report that limitation. The benchmark writes state-dict sizes to make the FP32/quantized file comparison consistent. CPU latency is hardware- and runtime-dependent.
 
-## 5. Dataset and scientific integrity
+The app loads the local MobileNetV3-Small checkpoint if it exists. Model scores are softmax outputs, not calibrated probabilities. The output is only a screening aid and requires human review.
 
-Do not put a dataset into this repository unless its license permits redistribution. Keep the dataset locally or use a documented download process. Record:
-- exact dataset name, URL, version/date accessed, license, and citation;
-- number of images per class and any excluded files;
-- split seed and train/validation/test counts;
-- device, OS, Python/PyTorch versions;
-- every experiment configuration and all failed runs.
+## 8. Economic scenario
 
-A random image-level split can overestimate generalization when near-duplicate images or images from the same plant/session appear in multiple splits. Prefer a plant-, plot-, or source-group split when metadata permits. State clearly if that is not possible.
+The calculator uses user-entered values: total block area, observed affected fraction, blanket-treatment fraction, and treatment cost per hectare. It displays a mathematical scenario difference. It is **not evidence of real savings** and does not establish that treatment can safely be restricted to the observed area. Obtain qualified agronomic advice and validate costs locally.
 
-## 6. Evaluation
+## 9. Scientific integrity and responsible use
 
-Primary metric: **macro-F1**, because class imbalance can make accuracy misleading. Also report accuracy, per-class precision/recall/F1, confusion matrix, model size, and median/p95 CPU latency. The test set must remain untouched until model selection is complete.
+Record dataset name, source, version, license, access date, class counts, exclusions, split seed, hardware, OS, Python/PyTorch versions, training parameters, and every experiment. Keep dated logbook entries; never backdate them.
 
-Run at least 100 measured inference trials after warm-up. Report the hardware and do not generalize a laptop CPU benchmark to every phone.
-
-## 7. Economic model
-
-The scenario calculator uses user-entered values:
-- orchard/vineyard area (ha);
-- observed affected fraction;
-- treatment cost per hectare;
-- fraction of the area that would otherwise be blanket-treated.
-
-Estimated avoided cost is a **scenario estimate**, not proof of actual savings. Do not enter an assumed 30–40% saving as a measured result. Validate with a local agronomist and field records.
-
-## 8. Responsible use
-
-- Inference is a screening suggestion, not a confirmed diagnosis.
-- The app does not prescribe pesticide products or doses.
-- Do not upload identifiable people, private farm records, or location data without consent.
-- GPS is not collected by default; scouting locations are optional user-entered plot/tree labels.
-- Keep model and dataset licenses in `docs/REFERENCES.md`.
-- Human review is required before any operational decision.
-
-## 9. Repository map
-
-```text
-AgroEdge/
-├── agroedge/                 # data, training, evaluation, benchmark modules
-├── docs/                     # research plan, logbook, abstract, references
-├── tests/                    # unit tests
-├── artifacts/                # generated checkpoints/reports (gitignored)
-├── data/                     # local datasets (gitignored)
-├── app.py                    # offline-capable prototype UI
-├── requirements.txt
-└── .gitignore
-```
+A public dataset result does not establish performance on Moldovan farms. Local external validation requires permission, independent expert labels, and a separately reported sample. Do not fabricate a confusion matrix, F1-score, ROI, field trial, or logbook entry.
 
 ## 10. Competition deliverables still requiring real work
 
-1. Run experiments on a legally usable dataset and insert measured results.
-2. Collect local scouting data and validate predictions with an agronomist.
-3. Measure treatment-cost assumptions using Moldova-specific supplier/field data.
-4. Keep dated logbook entries and commit changes as work is completed.
-5. Replace the abstract placeholders with actual methods and results.
-6. Prepare the A0 poster and rehearse a 3-minute pitch plus Q&A.
-
-**Never fabricate a confusion matrix, F1-score, ROI, number of field trials, or logbook dates.**
+1. Select and document a legally usable dataset.
+2. Run training for all three models and save complete logs.
+3. Evaluate the held-out test set and compare architectures.
+4. Run CPU benchmarks on the target hardware and record the limitations.
+5. Collect local samples and obtain expert validation if possible.
+6. Replace abstract placeholders with actual methods and measured results.
+7. Verify Moldova-specific cost assumptions and competition rules.
+8. Prepare the poster, presentation, and defense using the real results.
