@@ -1,21 +1,33 @@
-# Laboratory Logbook
+# Laboratory logbook — AgroEdge
 
-Create a new dated entry after every work session. Do not backdate entries.
+**Researcher:** Alexandru Arhirii  
+**Institution:** [School]  
+**Supervisor:** [Name]  
+**Project start date:** [actual date]
 
-## Entry YYYY-MM-DD
-- **Researcher(s) / role:**
-- **Objective:**
-- **Hardware and software versions:**
-- **Dataset version and license:**
-- **Procedure performed:**
-- **Parameters changed:**
-- **Raw observations / measurements:**
-- **Unexpected results or errors:**
-- **Interpretation (separate from observations):**
-- **Next action:**
-- **Evidence:** commit hash, screenshots, CSV/JSON report paths.
+> Enter each record on the day work is performed. Do not backdate, invent experiments, or copy planned work into completed work. Attach raw logs, photos, dataset manifests, and commit hashes.
 
-## Suggested role split
-- **Role A — ML and experiments:** dataset audit, training, metrics, benchmarking, reproducibility.
-- **Role B — product and research:** app, scouting workflow, economic model, documentation, field-validation coordination.
-If working solo, obtain organizer approval if the competition requires pairs.
+## Duplicate this entry for every session
+### [YYYY-MM-DD] — [Activity]
+- Objective:
+- Question / hypothesis:
+- Materials and software versions:
+- Dataset / sample IDs and license:
+- Reproducible procedure:
+- Parameters changed:
+- Raw observations / output paths:
+- Errors or unexpected results:
+- Interpretation (separate from observation):
+- Decision / next step:
+- Git commit hash:
+- Supervisor review / signature:
+
+## Planned milestones — not completed results
+1. Dataset audit and licensing.
+2. Reproducible split and leakage review.
+3. Train three architectures.
+4. Validation-based model selection.
+5. Held-out test evaluation.
+6. CPU benchmark and quantization comparison.
+7. Local expert review and economic data collection.
+8. Final paper, abstract, poster, and defense.
