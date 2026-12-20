@@ -12,15 +12,16 @@ Uniform spraying can waste inputs when only part of an orchard or vineyard is af
 ## 2. Testable hypotheses
 
 - H1: Post-training dynamic quantization of supported Linear layers will reduce serialized state-dict size and median CPU inference latency compared with FP32, while reducing macro-F1 by no more than 0.03. This must be tested; it is not guaranteed.
-- H2: A location-aware scouting workflow that records confirmed affected plots can support an area-based scenario estimate. Real savings must be measured in a field study and are not assumed by the calculator.
+- H2: Among MobileNetV3-Small, ResNet18, and EfficientNet-B0, at least one model provides a better measured accuracy/latency/size trade-off for the target hardware. This must be tested.
 
 ## 3. Included features
 
 - Streamlit prototype with local checkpoint inference, scouting CSV, and transparent area/cost scenario calculator.
 - Training pipelines for MobileNetV3-Small, ResNet18, and EfficientNet-B0.
-- Dataset manifest generation, evaluation metrics, confusion matrix, and per-class report.
+- Dataset manifest generation with non-empty train/validation/test splits.
+- Evaluation metrics, confusion matrix, per-class report, and image-level bootstrap 95% CI for macro-F1.
 - FP32 vs dynamic-quantized CPU benchmark with warm-up and repeated runs.
-- Research plan, dataset guide, logbook, abstract template, architecture, references, and defense checklist.
+- Research plan, dataset guide, logbook template, abstract template, architecture, references, defense checklist, and current Mold SEF 2027 requirements.
 
 ## 4. Setup
 
@@ -29,7 +30,7 @@ Use Python 3.10 or newer. In a terminal opened in the repository:
 ```bash
 python -m venv .venv
 # Windows:
-.venv\Scripts\activate
+.venv\\Scripts\\activate
 # macOS/Linux:
 source .venv/bin/activate
 
@@ -52,13 +53,13 @@ data/
 
 Read [docs/DATASET_GUIDE.md](docs/DATASET_GUIDE.md) first. Confirm the dataset license and citation in [docs/REFERENCES.md](docs/REFERENCES.md). Do not commit restricted datasets. The `data/` and `artifacts/` directories are gitignored.
 
-Create a deterministic image-level split:
+Each class needs at least three valid images so train, validation, and test partitions are non-empty. Create a deterministic image-level split:
 
 ```bash
 python -m agroedge.prepare_data --input data/images --output data/splits --seed 42
 ```
 
-Review the generated manifest. If metadata permits, split by plant, plot, or collection source to reduce leakage; the starter splitter is image-level and does not perform group-aware splitting. Disclose this limitation if random image splitting is used.
+Review the generated manifest. If metadata permits, split by plant, plot, or collection source to reduce leakage; the included splitter is image-level and does not perform group-aware splitting. Disclose this limitation if random image splitting is used.
 
 ## 6. Train and evaluate
 
@@ -68,9 +69,12 @@ python -m agroedge.train --split data/splits --model resnet18 --epochs 15
 python -m agroedge.train --split data/splits --model efficientnet_b0 --epochs 15
 
 python -m agroedge.evaluate --split data/splits --checkpoint artifacts/mobilenet_v3_small/best.pt
+python -m agroedge.evaluate --split data/splits --checkpoint artifacts/resnet18/best.pt
+python -m agroedge.evaluate --split data/splits --checkpoint artifacts/efficientnet_b0/best.pt
+python -m agroedge.compare --artifacts artifacts
 ```
 
-Repeat for each architecture. Select models using validation results only; use the held-out test set only for final reporting. The primary metric is macro-F1. Also report per-class precision/recall/F1, accuracy, confusion matrix, sample counts, software versions, and hardware.
+Select models using validation results only; use the held-out test set only for final reporting. Report per-class precision/recall/F1, accuracy, confusion matrix, sample counts, software versions, and hardware. The bootstrap interval resamples individual images, not plant/plot groups, so it may understate uncertainty when observations are clustered.
 
 ## 7. Benchmark and run the app
 
@@ -79,7 +83,7 @@ python -m agroedge.benchmark --checkpoint artifacts/mobilenet_v3_small/best.pt -
 streamlit run app.py
 ```
 
-The benchmark compares FP32 and dynamic quantization of supported Linear layers only; this is **not full INT8 quantization**. It measures a synthetic input tensor, not a leaf photo. Report that limitation. The benchmark writes state-dict sizes to make the FP32/quantized file comparison consistent. CPU latency is hardware- and runtime-dependent.
+The benchmark compares FP32 and dynamic quantization of supported Linear layers only; this is **not full INT8 quantization**. It measures a synthetic input tensor, not a leaf photo. Report that limitation. CPU latency is hardware- and runtime-dependent.
 
 The app loads the local MobileNetV3-Small checkpoint if it exists. Model scores are softmax outputs, not calibrated probabilities. The output is only a screening aid and requires human review.
 
@@ -93,30 +97,37 @@ Record dataset name, source, version, license, access date, class counts, exclus
 
 A public dataset result does not establish performance on Moldovan farms. Local external validation requires permission, independent expert labels, and a separately reported sample. Do not fabricate a confusion matrix, F1-score, ROI, field trial, or logbook entry.
 
-## 10. Competition deliverables still requiring real work
+## 10. Competition status and required work
 
-1. Select and document a legally usable dataset.
-2. Run training for all three models and save complete logs.
-3. Evaluate the held-out test set and compare architectures.
-4. Run CPU benchmarks on the target hardware and record the limitations.
-5. Collect local samples and obtain expert validation if possible.
-6. Replace abstract placeholders with actual methods and measured results.
-7. Verify Moldova-specific cost assumptions and competition rules.
-8. Prepare the poster, presentation, and defense using the real results.
+The repository is a software prototype and reproducibility framework. It is not a completed scientific validation. The following still require real work:
+1. Confirm eligibility, supervisor, and the 2026 research period.
+2. Select and document a legally usable dataset.
+3. Run training for all three models and save complete logs.
+4. Evaluate the held-out test set and compare architectures.
+5. Run CPU benchmarks on the target hardware and record limitations.
+6. Collect local samples and obtain expert validation if possible.
+7. Replace abstract placeholders with actual methods and measured results.
+8. Verify local cost assumptions and prepare the poster and presentation using real results.
 
+See [docs/MOLDSEF_2027_REQUIREMENTS.md](docs/MOLDSEF_2027_REQUIREMENTS.md) for the official Mold SEF 2027 announcement and requirements summary.
 
-## Additional research and competition materials
+## 11. Tests
+
+Run locally:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+GitHub Actions runs the test suite on pushes to `main` and pull requests. Passing software tests confirms only the tested code paths; it does not validate the AI model or the agronomic claims.
+
+## Additional materials
+
 - [Economic methodology and ROI assumptions](docs/ROI_METHOD.md)
 - [Abstract draft](docs/ABSTRACT_TEMPLATE.md) — placeholders must be completed with actual results.
 - [Dated laboratory logbook template](docs/LOGBOOK_TEMPLATE.md)
 - [Competition compliance checklist](docs/COMPETITION_CHECKLIST.md)
 - [Defense notes](docs/DEFENSE_NOTES.md)
 - [References and AI assistance register](docs/REFERENCES.md)
-
-Generate a comparison CSV from completed model evaluation and benchmark artifacts with:
-
-```bash
-python -m agroedge.compare --artifacts artifacts
-```
-
-The economic arithmetic can be imported from `agroedge.economics`; it validates input ranges and accounts for scouting and other incremental costs. Its output remains a scenario estimate, not measured farm savings.
+- [Architecture](docs/ARCHITECTURE.md)
