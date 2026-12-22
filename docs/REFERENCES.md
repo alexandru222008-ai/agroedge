@@ -20,10 +20,12 @@ Last updated: 2026-12-22
 - torchvision: https://pytorch.org/vision/stable/models.html
 - Streamlit: https://docs.streamlit.io/
 - scikit-learn: https://scikit-learn.org/stable/modules/model_evaluation.html
+- ONNX: https://onnx.ai/onnx/
+- ONNX Runtime quantization: https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html
 - Hugging Face Datasets: https://huggingface.co/docs/datasets/
 
 ## AI assistance disclosure
-Generative AI assistance was used in the development of this repository. On 2026-12-22, ChatGPT (OpenAI) was used to review the project against the supplied evaluation feedback, identify implementation gaps, draft and revise Python code and documentation, and prepare repository changes. AI assistance included edits to the training augmentation pipeline, benchmark and comparison code, Streamlit interface, notebook cells, and economic calculation tests.
+Generative AI assistance was used in the development of this repository. On 2026-12-22, ChatGPT (OpenAI) was used to review the project against the supplied evaluation feedback, identify implementation gaps, draft and revise Python code and documentation, and prepare repository changes. AI assistance included edits to the training augmentation pipeline, benchmark and comparison code, ONNX Runtime static INT8 quantization pipeline, Streamlit interface, notebook cells, and economic calculation tests.
 
 The student remains responsible for understanding, checking, running, and defending every part of the project. The code changes have not yet been independently executed end-to-end in Google Colab or verified on the student's target hardware. No model training, held-out evaluation, field experiment, local cost survey, or measured ROI is claimed as completed by this disclosure. The student must review the changes, run the tests and experiments, record actual outputs, and correct any errors before submission.
 
