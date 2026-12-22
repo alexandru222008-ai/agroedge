@@ -13,7 +13,7 @@
 
 All models were evaluated on the same 608-image balanced, group-separated PlantVillage test subset after three epochs of frozen-backbone classifier training. MobileNetV3-Small dynamic INT8 reduced serialized state size by 29.60% with unchanged accuracy; a reliable latency improvement is not established.
 
-**[Full experiment report and evidence](docs/PRELIMINARY_RESULTS.md)** · [Raw comparison CSV](results/preliminary/comparison.csv) · [Artifact hashes](results/preliminary/artifact_checksums.json)
+**[Full experiment report and evidence](docs/PRELIMINARY_RESULTS.md)** · [Raw comparison CSV](results/preliminary/comparison.csv) · [Artifact hashes](results/preliminary/artifact_checksums.json) · [Exact sample manifest](results/preliminary/manifest.json)
 
 These are preliminary results, not full-data validation or field performance.
 
@@ -106,7 +106,7 @@ Use validation data for model selection. Do not tune based on the held-out test 
 streamlit run app.py
 ```
 
-The app supports upload or camera capture and loads only local checkpoints. A trained checkpoint must exist under `artifacts/<model_name>/best.pt`. The application does not download a model automatically. Scores are softmax outputs, not calibrated probabilities.
+The app supports upload or camera capture and loads only local checkpoints. The tested preliminary MobileNetV3-Small checkpoint is included at `artifacts/mobilenet_v3_small/best.pt`; select that model to try the app without retraining. The other two checkpoints are retained in the original experiment ZIP and can be installed at `artifacts/<model_name>/best.pt`. The application does not download a model automatically. Scores are softmax outputs, not calibrated probabilities.
 
 ## 8. Economic scenario
 
