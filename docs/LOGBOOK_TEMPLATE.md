@@ -9,13 +9,13 @@
 ## 2026-12-22 — AI-assisted repository code and documentation revision
 
 - **Objective:** Address the software and documentation gaps identified in the supplied project evaluation.
-- **Question / hypothesis:** Can the training pipeline apply augmentation only to the training split, and can the benchmark compare FP32 and dynamic-quantized models on held-out leaf images?
+- **Question / hypothesis:** Can the training pipeline apply augmentation only to the training split, and can FP32 and quantized variants be compared on held-out leaf images?
 - **Materials and software:** GitHub repository `alexandru222008-ai/aquaguards`; Python source; Google Colab notebook; ChatGPT assistance.
-- **Work performed:** Added training-only image augmentation; recorded training configuration; changed the CPU benchmark to evaluate FP32 and dynamic-quantized macro-F1 on the held-out manifest and time actual preprocessed test images; extended the model comparison CSV; added notebook cells for benchmark and result plots; added camera capture and model selection to the Streamlit app; connected the app to the project economics module; changed the economic math test to import the production calculation; completed the AI assistance disclosure.
-- **Raw observations / outputs:** Repository commits were created for the edits. No Colab execution, model training, test-set evaluation, latency measurement, quantization validation, or local agricultural cost collection was performed in this session.
-- **Interpretation:** These are implementation changes, not experimental results. The current quantization path remains dynamic INT8 for supported Linear layers only; it is not full-network static INT8. The updated pipeline still needs execution and independent verification.
+- **Work performed:** Added training-only image augmentation and training configuration output; updated the benchmark to measure FP32 and dynamic-quantized macro-F1 and CPU latency on held-out leaf images; expanded the comparison CSV; added ONNX Runtime static post-training INT8 QDQ quantization code with train-split calibration; added notebook cells for both quantization experiments and result plots; added camera capture and model selection to the Streamlit app; connected the app to the economics module; changed the economic math tests to test the production calculation; revised the README and AI assistance disclosure.
+- **Raw observations / outputs:** Repository commits were created for the edits. No Colab execution, model training, held-out evaluation, latency measurement, quantization validation, local agricultural cost collection, or field experiment was performed in this session.
+- **Interpretation:** These are implementation changes, not experimental results. The ONNX static INT8 pipeline must be run and its operator coverage, warnings, model size, macro-F1, and CPU latency inspected. Code presence does not establish successful quantization or improved performance.
 - **Errors or unexpected results:** Not yet established; tests and end-to-end execution remain pending.
-- **Decision / next step:** Run the full notebook, preserve the original outputs and environment details, inspect all generated charts and metrics, run pytest, and append a new dated entry with actual observations.
+- **Decision / next step:** Run the full notebook, preserve original outputs and environment details, inspect all generated charts and metrics, run pytest, and append a new dated entry with actual observations.
 - **AI assistance:** ChatGPT was used for code review, code generation/editing, and documentation drafting. See [REFERENCES.md](REFERENCES.md) for the disclosure.
 - **Git commit:** See the repository's commit history for the changes made on this date.
 - **Supervisor review / signature:** Pending.
@@ -24,7 +24,7 @@
 1. Audit the dataset revision, license, class counts, and split integrity.
 2. Execute the three training runs and preserve logs/checkpoints.
 3. Evaluate all three models on the held-out test split.
-4. Run FP32/dynamic quantization benchmarks and assess whether a true static INT8 implementation is feasible.
+4. Run dynamic and static INT8 benchmarks; inspect warnings, operator coverage, and the actual size/latency/F1 trade-off.
 5. Validate predictions on an independent, locally collected dataset with qualified expert labels if possible.
 6. Obtain dated local agricultural cost quotations and calculate a clearly labelled scenario.
 7. Complete the final abstract, visual annex, poster, and defense using actual results.
