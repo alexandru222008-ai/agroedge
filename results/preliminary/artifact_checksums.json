@@ -1,0 +1,82 @@
+{
+  "archive": "AgroEdge_preliminary.zip",
+  "archive_sha256": "8338e9225a2f64fc128747b377b1ddd8891b0475cd5eeb32ace8d7bde373452c",
+  "entries": {
+    "experiment.json": {
+      "sha256": "c87186ebb0f69ec7ebdd97598b0524d87d545e27b2a947f97c09372950bf5e19",
+      "bytes": 4874
+    },
+    "comparison.csv": {
+      "sha256": "8be08ba2ef424b2b71de3f524f42cd965804c610f9e0762c9556ec5513bffed8",
+      "bytes": 738
+    },
+    "comparison.json": {
+      "sha256": "ed82b88b06f7255399c298f3fdc02d7204c6a8030012561b9b61b58740559bbc",
+      "bytes": 1480
+    },
+    "manifest.json": {
+      "sha256": "736f6e5ff90de8dbed3a989cbf2468d07d0296bba932889773abe36808eb67cb",
+      "bytes": 753612
+    },
+    "efficientnet_b0/dynamic_int8_state_dict.pt": {
+      "sha256": "b17817326ec6222b3c146b3983d8d534e55da5ee57dec78c705362bf5832fc0d",
+      "bytes": 16379371
+    },
+    "efficientnet_b0/test_metrics.json": {
+      "sha256": "6492279b67f6a6585474c8a5b9fd84189e3eb17607e0c6bf60fb8c69d2a01176",
+      "bytes": 21079
+    },
+    "efficientnet_b0/history.json": {
+      "sha256": "6261a2bb72005f83fe41283c6ba26e94414346599fe79c512d69456790fc15bc",
+      "bytes": 543
+    },
+    "efficientnet_b0/benchmark.json": {
+      "sha256": "5c5888dd6290021d609548e42af1b15cc77f5ac01e8cd3327c51da12bff2fc03",
+      "bytes": 442
+    },
+    "efficientnet_b0/best.pt": {
+      "sha256": "8151ef0055f3f3d81c959b5e0ae30fcb7a75094797d54b7e57d6e1fa96da054b",
+      "bytes": 16484965
+    },
+    "mobilenet_v3_small/dynamic_int8_state_dict.pt": {
+      "sha256": "e2fb6adf0befacd836d9562989622adb86fd68529f20a28549a0ea63a7f9b918",
+      "bytes": 4477167
+    },
+    "mobilenet_v3_small/test_metrics.json": {
+      "sha256": "f2f3ce22c335c728ef3aaa0026391316951a540641eede17988b1e928a8f2019",
+      "bytes": 20928
+    },
+    "mobilenet_v3_small/history.json": {
+      "sha256": "f139c38691e31493480cc38e0390754dce7aa458e7ee6a8f6a89a680b6385b25",
+      "bytes": 545
+    },
+    "mobilenet_v3_small/benchmark.json": {
+      "sha256": "9318d7645fe852af52d666446a5de0bd5993e3a07fa88c57fc67b2206869d75a",
+      "bytes": 424
+    },
+    "mobilenet_v3_small/best.pt": {
+      "sha256": "07c92d365f831748a678aec78fbaf850a97e9657f8403767f2c64dfb4baa08bd",
+      "bytes": 6339113
+    },
+    "resnet18/dynamic_int8_state_dict.pt": {
+      "sha256": "28c647d2d4c3be6e06a1c7d503a6162ec5ba9163820899b26507f82e33108045",
+      "bytes": 44806119
+    },
+    "resnet18/test_metrics.json": {
+      "sha256": "739eb4ad5de3883f00b4c96bd9eeffa585164ff429709558f6cb812b1cc2bd7a",
+      "bytes": 21052
+    },
+    "resnet18/history.json": {
+      "sha256": "d49619ba96da1b31a0d61e77e3dbbb7ba5e85e94c7d30f001bdfe959d20b0584",
+      "bytes": 541
+    },
+    "resnet18/benchmark.json": {
+      "sha256": "ad7237de7b2e6ba5a5912bbfeaf8f5a25ab7a7eaacc2ec54c45427cc3d53b24d",
+      "bytes": 448
+    },
+    "resnet18/best.pt": {
+      "sha256": "9f8d8ddd8626ca33594506deac81a49779e5b58b9749846645a3e92cda4cfe11",
+      "bytes": 44853643
+    }
+  }
+}
