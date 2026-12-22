@@ -11,7 +11,7 @@ AgroEdge is not an agronomist, laboratory test, or pesticide prescription system
 
 ## 2. Testable hypotheses
 
-- **H1:** Dynamic qint8 quantization of supported Linear layers reduces serialized state-dict size and CPU latency while limiting held-out macro-F1 loss to 0.03 or less. This is testable with the updated benchmark; it is not a result.
+- **H1:** ONNX Runtime static post-training INT8 QDQ quantization reduces model size and CPU latency while limiting held-out macro-F1 loss to 0.03 or less. Dynamic quantization of supported Linear layers is a separate baseline. This is testable with the updated pipeline; it is not a result.
 - **H2:** At least one of MobileNetV3-Small, ResNet18, and EfficientNet-B0 offers a better measured accuracy/latency/size trade-off on the selected hardware. This requires completed, comparable runs.
 
 **Quantization methods:** The repository contains (1) dynamic qint8 quantization of supported Linear layers and (2) an ONNX Runtime static post-training INT8 QDQ pipeline calibrated on the training split. The static pipeline must be executed and its operator coverage, warnings, model size, macro-F1, and CPU latency inspected before claiming successful full-model quantization. Do not claim a result from code presence alone.
