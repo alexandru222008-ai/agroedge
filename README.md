@@ -14,7 +14,7 @@ AgroEdge is not an agronomist, laboratory test, or pesticide prescription system
 - **H1:** Dynamic qint8 quantization of supported Linear layers reduces serialized state-dict size and CPU latency while limiting held-out macro-F1 loss to 0.03 or less. This is testable with the updated benchmark; it is not a result.
 - **H2:** At least one of MobileNetV3-Small, ResNet18, and EfficientNet-B0 offers a better measured accuracy/latency/size trade-off on the selected hardware. This requires completed, comparable runs.
 
-**Important limitation:** The current quantization implementation is dynamic INT8 for supported Linear layers only. It does not quantize the convolutional backbone and is not full-network static INT8. Do not describe it as full INT8 quantization.
+**Quantization methods:** The repository contains (1) dynamic qint8 quantization of supported Linear layers and (2) an ONNX Runtime static post-training INT8 QDQ pipeline calibrated on the training split. The static pipeline must be executed and its operator coverage, warnings, model size, macro-F1, and CPU latency inspected before claiming successful full-model quantization. Do not claim a result from code presence alone.
 
 ## 3. Current software features
 
@@ -56,7 +56,8 @@ The notebook:
 3. Trains MobileNetV3-Small, ResNet18, and EfficientNet-B0.
 4. Evaluates each model on the held-out test partition.
 5. Benchmarks FP32 and dynamic quantization on actual preprocessed test images, with at least 120 measured runs.
-6. Generates comparison CSV and plots, then packages the artifacts for download.
+6. Calibrates ONNX Runtime static INT8 QDQ quantization on training images and measures FP32 ONNX vs static INT8 macro-F1, size, and latency on the held-out test set.
+7. Generates comparison CSV and plots, then packages the artifacts for download.
 
 Training can take several hours and depends on Colab GPU availability. The notebook does not upload data or model artifacts to this repository. Download and preserve the ZIP and executed notebook as experiment evidence.
 
@@ -78,6 +79,8 @@ python -m agroedge.evaluate --split data/splits --checkpoint artifacts/resnet18/
 python -m agroedge.evaluate --split data/splits --checkpoint artifacts/efficientnet_b0/best.pt
 
 python -m agroedge.benchmark --split data/splits --checkpoint artifacts/mobilenet_v3_small/best.pt --runs 120
+pip install -r requirements-quantization.txt
+python -m agroedge.quantize_onnx --split data/splits --checkpoint artifacts/mobilenet_v3_small/best.pt --runs 120 --calibration-samples 500
 python -m agroedge.compare --artifacts artifacts
 ```
 
