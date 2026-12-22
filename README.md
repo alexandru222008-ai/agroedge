@@ -1,7 +1,21 @@
 # AgroEdge — Offline Crop-Leaf Screening & Targeted Scouting Planner
 
 **Competition track:** Infomatrix Software Development / MoldSEF Information Technology  
-**Research status:** Prototype and reproducible experiment pipeline. Training, evaluation, benchmarking, local field validation, and economic evidence must be completed before making performance or savings claims.
+**Research status:** Prototype with completed preliminary training, held-out evaluation and dynamic INT8 benchmarking for all three models (22 December 2026). Full-data fine-tuning, static INT8, field validation and economic evidence remain open.
+
+## Measured preliminary results
+
+| Model | Test accuracy | Macro-F1 | Median FP32 CPU latency |
+|---|---:|---:|---:|
+| MobileNetV3-Small | **90.63%** | **0.9026** | **9.29 ms** |
+| ResNet18 | 86.35% | 0.8587 | 74.91 ms |
+| EfficientNet-B0 | 89.97% | 0.8990 | 34.52 ms |
+
+All models were evaluated on the same 608-image balanced, group-separated PlantVillage test subset after three epochs of frozen-backbone classifier training. MobileNetV3-Small dynamic INT8 reduced serialized state size by 29.60% with unchanged accuracy; a reliable latency improvement is not established.
+
+**[Full experiment report and evidence](docs/PRELIMINARY_RESULTS.md)** · [Raw comparison CSV](results/preliminary/comparison.csv) · [Artifact hashes](results/preliminary/artifact_checksums.json)
+
+These are preliminary results, not full-data validation or field performance.
 
 ## 1. Research question and safety boundary
 
@@ -28,7 +42,7 @@ AgroEdge is not an agronomist, laboratory test, or pesticide prescription system
 - FP32 vs dynamic quantized macro-F1 evaluation and CPU latency timing on real preprocessed held-out leaf images.
 - Notebook cells to create confusion matrices, training curves, and available latency/size plots.
 
-The updated code has not yet been independently run end-to-end. Feature presence is not proof of successful operation.
+The preliminary experiment has been executed and its recorded metrics checked against the confusion matrices. The full-data notebook and static INT8 pipeline have not completed end-to-end.
 
 ## 4. Setup
 
@@ -123,7 +137,7 @@ This is not measured savings, verified ROI, or proof that treatment can safely b
 - [A0 poster content draft](docs/POSTER_A0_DRAFT.md)
 - [Bilingual 3-minute pitch draft](docs/PITCH_3_MINUTES_DRAFT.md)
 
-Before submission, run the notebook, inspect all artifacts, independently verify code and results, collect local cost evidence if making economic claims, and prepare the poster/defense using only measured findings.
+Before claiming full validation, complete the full-data notebook, independently reproduce the results, collect local cost evidence if making economic claims, and prepare the poster/defense using only measured findings. The preliminary evidence is available in the report above.
 
 ## 11. Tests
 
