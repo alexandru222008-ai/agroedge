@@ -91,7 +91,8 @@ def main():
     quant_result = evaluate(quantized, loader, list(range(len(checkpoint["classes"]))))
 
     # Benchmark actual held-out leaf images, not randomly generated tensors.
-    images = [dataset[i][0] for i in range(len(dataset))]
+    indices = [i * len(dataset) // min(args.runs, len(dataset)) for i in range(min(args.runs, len(dataset)))]
+    images = [dataset[i][0] for i in indices]
     fp32_latency = measure_real_images(model, images, args.runs)
     quant_latency = measure_real_images(quantized, images, args.runs)
 
@@ -116,7 +117,7 @@ def main():
         "latency_on_held_out_leaf_images": {
             "fp32": fp32_latency,
             "dynamic_int8": quant_latency,
-            "test_image_count": len(dataset),
+            "test_image_count": len(images),
         },
         "state_dict_size_bytes": {"fp32": fp_size, "dynamic_int8": quant_size},
         "size_reduction_percent": (1 - quant_size / fp_size) * 100 if fp_size else None,
