@@ -4,7 +4,7 @@
 **Project:** AgroEdge — Offline Crop-Leaf Screening & Targeted Scouting Planner  
 **Proposed category:** Information Technology (software development / artificial intelligence)  
 **Repository:** https://github.com/alexandru222008-ai/aquaguards  
-**Status:** Software prototype and experiment framework; scientific validation is not yet complete.
+**Status:** Prototype with completed preliminary three-model training, held-out evaluation and dynamic INT8 benchmarks; full scientific validation remains incomplete.
 
 ## Project concept
 
@@ -23,6 +23,12 @@ The system does not diagnose plant disease, recommend pesticides, or establish s
 - Research plan, dataset guide, architecture, references register, abstract template, logbook template, defense notes, and competition checklist.
 - GitHub Actions workflow for automated software tests.
 
+## Preliminary measured findings (22 December 2026)
+
+Three ImageNet-pretrained models were fitted using frozen backbones and three classifier epochs on 1,824 images, selected on 456 validation images, and evaluated on the same balanced, leaf-group-separated 608-image held-out test subset (38 classes). MobileNetV3-Small achieved 90.63% accuracy (macro-F1 0.9026), EfficientNet-B0 89.97% (0.8990), and ResNet18 86.35% (0.8587). MobileNetV3-Small dynamic Linear-layer INT8 preserved accuracy and reduced serialized state size by 29.60%. No reliable speedup is claimed from its small measured timing difference.
+
+The [measured report](PRELIMINARY_RESULTS.md), raw evaluation artifacts, exact manifest and trained MobileNetV3-Small checkpoint are in the repository. Full fine-tuning, static INT8 and local field validation remain undone.
+
 ## Decisions and supervision requested
 
 1. Confirm whether the project is eligible for Mold SEF 2027 and whether the student's work began during 2026 as required by the current announcement.
@@ -34,7 +40,7 @@ The system does not diagnose plant disease, recommend pesticides, or establish s
 
 ## Current scientific limitations
 
-No trained model checkpoint, dataset-derived accuracy result, field trial, locally validated economic benefit, or completed experimental logbook is claimed in this repository. These must not be inferred from the existence of code or from passing software tests. The abstract is a template and must be completed only with genuine observations.
+A trained preliminary MobileNetV3-Small checkpoint and measured subset accuracy are now present, but no completed full-data experiment, field trial, locally validated economic benefit, or completed experimental logbook is claimed. The abstract must distinguish measured preliminary results from future work.
 
 ## Time-sensitive Mold SEF 2027 information
 
