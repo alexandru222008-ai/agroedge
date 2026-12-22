@@ -1,0 +1,18 @@
+{
+  "method": "Preliminary CPU dynamic INT8, Linear layers only",
+  "test_count": 608,
+  "latency_image_count": 30,
+  "cpu_threads": 1,
+  "fp32": {
+    "accuracy": 0.899671052631579,
+    "macro_f1": 0.8989638592194,
+    "median_ms": 34.5240164997449,
+    "size_bytes": 16521183
+  },
+  "dynamic_int8": {
+    "accuracy": 0.899671052631579,
+    "macro_f1": 0.8987322352186756,
+    "median_ms": 35.23955349987773,
+    "size_bytes": 16379371
+  }
+}
