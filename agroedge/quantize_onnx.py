@@ -58,7 +58,9 @@ def evaluate_session(session, dataset, classes):
 
 
 def measure_latency(session, dataset, runs):
-    images = [dataset[i][0].numpy().astype(np.float32) for i in range(len(dataset))]
+    count = min(runs, len(dataset))
+    indices = [i * len(dataset) // count for i in range(count)]
+    images = [dataset[i][0].numpy().astype(np.float32) for i in indices]
     for image in images[:min(10, len(images))]:
         session.run(None, {"input": image[None, ...]})
     samples = []
@@ -107,7 +109,7 @@ def main():
     torch.onnx.export(
         model, sample, str(fp32_path), input_names=["input"], output_names=["logits"],
         dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}},
-        opset_version=17, do_constant_folding=True
+        opset_version=17, do_constant_folding=True, dynamo=False
     )
 
     from onnxruntime.quantization import (
