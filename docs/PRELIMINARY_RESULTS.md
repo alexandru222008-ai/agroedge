@@ -27,6 +27,7 @@ MobileNetV3-Small gave the strongest measured trade-off in this comparison (551/
 - [MobileNetV3-Small test report](../results/preliminary/mobilenet_v3_small/test_metrics.json), [training history](../results/preliminary/mobilenet_v3_small/history.json), [benchmark](../results/preliminary/mobilenet_v3_small/benchmark.json)
 - [ResNet18 test report](../results/preliminary/resnet18/test_metrics.json), [training history](../results/preliminary/resnet18/history.json), [benchmark](../results/preliminary/resnet18/benchmark.json)
 - [EfficientNet-B0 test report](../results/preliminary/efficientnet_b0/test_metrics.json), [training history](../results/preliminary/efficientnet_b0/history.json), [benchmark](../results/preliminary/efficientnet_b0/benchmark.json)
+- [Exact sampled manifest](../results/preliminary/manifest.json)
 - [Archive and artifact SHA-256 checksums](../results/preliminary/artifact_checksums.json)
 - [Experiment source](../agroedge/quick_test.py)
 
@@ -38,7 +39,7 @@ To reproduce, run the first two dataset steps of the Colab notebook, then from t
 python -u -m agroedge.quick_test
 ```
 
-To use the trained model in the local app, extract the corresponding `<model_name>/best.pt` file from the original archive into `artifacts/<model_name>/best.pt`. Run `streamlit run app.py`.
+The exact [MobileNetV3-Small checkpoint](../artifacts/mobilenet_v3_small/best.pt) is committed; its Git blob hash matches the uploaded checkpoint. To use the other two models, extract the corresponding `<model_name>/best.pt` files from the original archive into `artifacts/<model_name>/best.pt`. Run `streamlit run app.py` and select the installed model.
 
 ## Remaining scientific work
 
