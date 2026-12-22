@@ -1,17 +1,27 @@
-def scenario(area, affected_pct, blanket_pct, cost_per_ha):
-    if area < 0 or cost_per_ha < 0 or not 0 <= affected_pct <= 100 or not 0 <= blanket_pct <= 100:
-        raise ValueError("Invalid scenario inputs")
-    target = area * affected_pct / 100
-    blanket = area * blanket_pct / 100
-    return target, blanket, max(0, (blanket-target)*cost_per_ha)
+import pytest
 
-def test_example_math():
-    target, blanket, saving = scenario(10, 20, 100, 500)
-    assert target == 2
-    assert blanket == 10
-    assert saving == 4000
+from agroedge.economics import Scenario, calculate
 
-def test_reject_negative_area():
-    try: scenario(-1, 10, 100, 10)
-    except ValueError: return
-    assert False, "negative area should be rejected"
+
+def test_scenario_uses_project_economic_calculator():
+    result = calculate(Scenario(
+        area_ha=10,
+        blanket_fraction=1.0,
+        treated_fraction=0.20,
+        cost_per_ha=500,
+        scouting_cost=300,
+    ))
+    assert result["baseline_cost"] == 5000
+    assert result["targeted_treatment_cost"] == 1000
+    assert result["gross_difference"] == 4000
+    assert result["net_saving"] == 3700
+
+
+def test_negative_area_is_rejected():
+    with pytest.raises(ValueError):
+        calculate(Scenario(-1, 1.0, 0.2, 10))
+
+
+def test_treatment_fraction_out_of_range_is_rejected():
+    with pytest.raises(ValueError):
+        calculate(Scenario(1, 1.1, 0.2, 10))
