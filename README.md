@@ -120,6 +120,8 @@ This is not measured savings, verified ROI, or proof that treatment can safely b
 - [Competition checklist](docs/COMPETITION_CHECKLIST.md)
 - [Teacher review brief](docs/TEACHER_REVIEW_BRIEF.md)
 - [Defense notes](docs/DEFENSE_NOTES.md)
+- [A0 poster content draft](docs/POSTER_A0_DRAFT.md)
+- [Bilingual 3-minute pitch draft](docs/PITCH_3_MINUTES_DRAFT.md)
 
 Before submission, run the notebook, inspect all artifacts, independently verify code and results, collect local cost evidence if making economic claims, and prepare the poster/defense using only measured findings.
 
