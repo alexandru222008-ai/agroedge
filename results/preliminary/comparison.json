@@ -1,0 +1,47 @@
+[
+  {
+    "model": "mobilenet_v3_small",
+    "test_count": 608,
+    "accuracy": 0.90625,
+    "macro_f1": 0.9025964172231634,
+    "fp32_accuracy": 0.90625,
+    "fp32_macro_f1": 0.9025964172231634,
+    "fp32_median_ms": 9.294580499954463,
+    "fp32_size_bytes": 6359655,
+    "dynamic_int8_accuracy": 0.90625,
+    "dynamic_int8_macro_f1": 0.9025964172231634,
+    "dynamic_int8_median_ms": 9.256452000272475,
+    "dynamic_int8_size_bytes": 4477167,
+    "elapsed_seconds": 23.49
+  },
+  {
+    "model": "resnet18",
+    "test_count": 608,
+    "accuracy": 0.8634868421052632,
+    "macro_f1": 0.8586606884716453,
+    "fp32_accuracy": 0.8634868421052632,
+    "fp32_macro_f1": 0.8586606884716453,
+    "fp32_median_ms": 74.9070180002036,
+    "fp32_size_bytes": 44862539,
+    "dynamic_int8_accuracy": 0.8634868421052632,
+    "dynamic_int8_macro_f1": 0.8586606884716453,
+    "dynamic_int8_median_ms": 55.122697499882634,
+    "dynamic_int8_size_bytes": 44806119,
+    "elapsed_seconds": 83.27
+  },
+  {
+    "model": "efficientnet_b0",
+    "test_count": 608,
+    "accuracy": 0.899671052631579,
+    "macro_f1": 0.8989638592194,
+    "fp32_accuracy": 0.899671052631579,
+    "fp32_macro_f1": 0.8989638592194,
+    "fp32_median_ms": 34.5240164997449,
+    "fp32_size_bytes": 16521183,
+    "dynamic_int8_accuracy": 0.899671052631579,
+    "dynamic_int8_macro_f1": 0.8987322352186756,
+    "dynamic_int8_median_ms": 35.23955349987773,
+    "dynamic_int8_size_bytes": 16379371,
+    "elapsed_seconds": 81.89
+  }
+]
