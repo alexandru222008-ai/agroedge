@@ -1,9 +1,12 @@
 # Teacher review brief — AgroEdge
 
 **Student:** Alexandru Arhirii  
+**Institution:** Orizont  
+**Supervisor:** Azamat Jauysh  
+**Team:** Solo  
 **Project:** AgroEdge — Offline Crop-Leaf Screening & Targeted Scouting Planner  
 **Proposed category:** Information Technology (software development / artificial intelligence)  
-**Repository:** https://github.com/alexandru222008-ai/aquaguards  
+**Repository:** https://github.com/alexandru222008-ai/agroedge  
 **Status:** Prototype with completed preliminary three-model training, held-out evaluation and dynamic INT8 benchmarks; full scientific validation remains incomplete.
 
 ## Project concept
@@ -20,7 +23,7 @@ The system does not diagnose plant disease, recommend pesticides, or establish s
 - Evaluation pipeline with accuracy, macro-F1, confusion matrix, per-class metrics, and image-level bootstrap interval.
 - CPU benchmark for FP32 versus dynamic quantization of supported Linear layers.
 - Economic calculation module with input validation and unit tests.
-- Research plan, dataset guide, architecture, references register, abstract template, logbook template, defense notes, and competition checklist.
+- Research plan, dataset guide, architecture, references register, preliminary abstract, dated logbook, defense notes, and competition checklist.
 - GitHub Actions workflow for automated software tests.
 
 ## Preliminary measured findings (22 December 2026)
@@ -28,6 +31,12 @@ The system does not diagnose plant disease, recommend pesticides, or establish s
 Three ImageNet-pretrained models were fitted using frozen backbones and three classifier epochs on 1,824 images, selected on 456 validation images, and evaluated on the same balanced, leaf-group-separated 608-image held-out test subset (38 classes). MobileNetV3-Small achieved 90.63% accuracy (macro-F1 0.9026), EfficientNet-B0 89.97% (0.8990), and ResNet18 86.35% (0.8587). MobileNetV3-Small dynamic Linear-layer INT8 preserved accuracy and reduced serialized state size by 29.60%. No reliable speedup is claimed from its small measured timing difference.
 
 The [measured report](PRELIMINARY_RESULTS.md), raw evaluation artifacts, exact manifest and trained MobileNetV3-Small checkpoint are in the repository. Full fine-tuning, static INT8 and local field validation remain undone.
+
+## 23 December update
+- Published Moldovan cost proxies and sensitivity analysis: [ROI_METHOD.md](ROI_METHOD.md).
+- Secondary bootstrap analysis and charts from the original preliminary results.
+- [Abstract PDF](deliverables/AgroEdge_Abstract.pdf), [visual annex](deliverables/AgroEdge_Visual_Annex.pdf), [A0 poster](deliverables/AgroEdge_Poster_A0.pdf).
+- Full training, static quantization and >=120 latency runs remain unexecuted.
 
 ## Decisions and supervision requested
 

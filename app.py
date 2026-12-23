@@ -103,7 +103,7 @@ with tab2:
 with tab3:
     st.subheader("Transparent treatment-area scenario")
     st.caption("Pre-filled with a published Moldovan general spraying-cost proxy (CCAR 2025: 500–800 MDL/ha; midpoint 650), minimum wage (37.28 MDL/h), and hypothetical inputs. Replace with actual orchard quotes. This is not a treatment recommendation or measured savings.")
-    st.markdown("[Cost sources, assumptions and limitations](https://github.com/alexandru222008-ai/aquaguards/blob/main/docs/ROI_METHOD.md)")
+    st.markdown("[Cost sources, assumptions and limitations](https://github.com/alexandru222008-ai/agroedge/blob/main/docs/ROI_METHOD.md)")
     with st.form("economic_scenario"):
         area = st.number_input("Total block area (hectares)", min_value=0.01, value=10.0, step=0.1)
         blanket = st.slider("Fraction treated in baseline scenario (%)", 0, 100, 100)

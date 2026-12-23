@@ -37,6 +37,11 @@
 - Student must verify and understand changes; AI assistance disclosed in REFERENCES.md.
 - Supervisor review: not yet recorded.
 
+## 2026-12-23 — Competition identity and repository rename
+- Student confirmed Orizont, solo participation, and supervisor Azamat Jauysh.
+- Repository renamed from aquaguards to [agroedge](https://github.com/alexandru222008-ai/agroedge); current links and reproducible notebook clone URL updated. Historical experiment entries remain unchanged.
+- No additional training/evaluation was conducted.
+
 ## Remaining milestones — not completed results
 1. Independently reproduce full-data training and preserve logs/checkpoints.
 2. Audit full-data split integrity and dataset license.

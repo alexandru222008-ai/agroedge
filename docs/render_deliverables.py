@@ -64,7 +64,7 @@ for ref in [
     'Mohanty, Hughes & Salathé (2016). Using deep learning for image-based plant disease detection. Frontiers in Plant Science, 7:1419. doi:10.3389/fpls.2016.01419.',
     'CCAR (2025). Riscuri fitosanitare în 2025. ccar.gov.md.',
     'Government of Moldova, Decision 771/2025, effective 1 January 2026; Darwin Moldova Intel Core i3 catalogue (accessed 23 December 2026).',
-    'Complete results, cost evidence and AI disclosure: github.com/alexandru222008-ai/aquaguards (docs/ and results/preliminary/).'
+    'Complete results, cost evidence and AI disclosure: github.com/alexandru222008-ai/agroedge (docs/ and results/preliminary/).'
 ]:
     y=para(c,escape(ref),48,y,W-96,12,16)-7
 assert y>49,y
@@ -156,6 +156,6 @@ text(c,'07  •  Training evidence & reproducibility',margin+34,end_top-57,35,'H
 img(c,PLOTS/'loss_curves.png',margin+35,bottom_y+86,(W-2*margin)*.62,end_top-bottom_y-160)
 xx=margin+(W-2*margin)*.65
 para(c,'<b>Sources and raw results</b><br/>Mohanty et al. (2016), PlantVillage; CCAR (2025), MAIA (2026), Decision 771/2025; Darwin catalogue; NBM. Full sources, confidence intervals, raw comparison and code:',xx,end_top-103,W-margin-xx-35,27,37,DARK,'Helvetica')
-para(c,'github.com/alexandru222008-ai/aquaguards',xx,bottom_y+123,W-margin-xx-35,27,35,GREEN,'Helvetica-Bold')
+para(c,'github.com/alexandru222008-ai/agroedge',xx,bottom_y+123,W-margin-xx-35,27,35,GREEN,'Helvetica-Bold')
 text(c,'Research prototype • No independent field validation or measured agricultural savings',margin,52,26,'Helvetica-Bold',MUTED)
 c.save()

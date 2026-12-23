@@ -62,7 +62,7 @@ pip install -r requirements-dev.txt
 
 ## 5. Run the Colab experiment
 
-Open the [AgroEdge Google Colab training notebook](https://colab.research.google.com/github/alexandru222008-ai/aquaguards/blob/main/notebooks/AgroEdge_Train_and_Evaluate.ipynb), choose **Runtime → Change runtime type → GPU**, and run all cells from top to bottom.
+Open the [AgroEdge Google Colab training notebook](https://colab.research.google.com/github/alexandru222008-ai/agroedge/blob/main/notebooks/AgroEdge_Train_and_Evaluate.ipynb), choose **Runtime → Change runtime type → GPU**, and run all cells from top to bottom.
 
 The notebook:
 1. Downloads PlantVillage from Hugging Face.
