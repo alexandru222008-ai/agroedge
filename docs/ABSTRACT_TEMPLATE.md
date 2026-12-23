@@ -1,6 +1,7 @@
 # AgroEdge: offline AI-assisted crop-leaf screening and scouting planner
 
 Alexandru Arhirii | Orizont | Solo entry | Information Technology | Moldova
+Supervisor: Azamat Jauysh
 23 December 2026 — preliminary measured-results submission
 
 ## Research problem and objective

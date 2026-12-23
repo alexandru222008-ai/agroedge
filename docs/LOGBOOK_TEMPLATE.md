@@ -2,7 +2,7 @@
 
 **Researcher:** Alexandru Arhirii  
 **Institution:** Orizont (as supplied by Alexandru)    
-**Supervisor:** Name not yet supplied  
+**Supervisor:** Azamat Jauysh  
 **Team:** Solo
 
 > Entries must be added on the actual date work is performed. Never backdate, invent experiments, or copy planned work into completed work. Attach raw outputs, screenshots, dataset manifests, and commit hashes.

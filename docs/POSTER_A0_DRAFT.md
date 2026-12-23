@@ -2,7 +2,7 @@
 
 See the actual print-ready [A0 poster](deliverables/AgroEdge_Poster_A0.pdf) and [visual annex](deliverables/AgroEdge_Visual_Annex.pdf).
 
-**Author:** Alexandru Arhirii, Orizont, solo entry. **Status:** preliminary measured results, 23 December 2026.
+**Author:** Alexandru Arhirii, Orizont, solo entry. **Supervisor:** Azamat Jauysh. **Status:** preliminary measured results, 23 December 2026.
 
 - Research: offline leaf-image screening, compact CNN comparison, local scouting; no diagnosis/treatment.
 - Method: 38 PlantVillage classes, 1,824/456/608 group-separated train/val/test, three frozen-backbone epochs, Tesla T4.

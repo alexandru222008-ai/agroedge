@@ -48,7 +48,7 @@ def abstract_page(n):
     return H-65
 y=abstract_page(1)
 y=para(c,'AgroEdge: Offline AI-Assisted Crop-Leaf Screening and Scouting Planner',48,y,W-96,12,16,font=BOLD)-12
-y=para(c,'Alexandru Arhirii  •  Orizont  •  Solo entry  •  23 December 2026',48,y,W-96,12,16)-20
+y=para(c,'Alexandru Arhirii  •  Orizont  •  Solo entry  •  23 December 2026<br/>Supervisor: Azamat Jauysh',48,y,W-96,12,16)-20
 for title in ('Research problem and objective','Method','Results'):
     y=para(c,escape(title),48,y,W-96,12,16,font=BOLD)-5
     y=para(c,escape(content[title]),48,y,W-96,12,16)-15
@@ -74,7 +74,7 @@ c.save()
 c=canvas.Canvas(str(OUT/'AgroEdge_Visual_Annex.pdf'),pagesize=A4,pageCompression=1)
 rect(c,0,H-77,W,77,NAVY)
 text(c,'AGROEDGE',34,H-40,24,'Helvetica-Bold','#ffffff')
-text(c,'Visual annex | preliminary evidence • 23 December 2026',34,H-59,10,'Helvetica','#ffffff')
+text(c,'Visual annex | 23 December 2026 • Supervisor: Azamat Jauysh',34,H-59,10,'Helvetica','#ffffff')
 text(c,'Three model comparison',34,H-99,14,'Helvetica-Bold')
 img(c,PLOTS/'model_tradeoffs.png',28,H-262,W-56,155)
 text(c,'Training and validation loss (3 epochs)',34,H-285,14,'Helvetica-Bold')
@@ -96,7 +96,7 @@ rect(c,0,0,W,H,'#f3f7f4')
 rect(c,0,H-485,W,485,NAVY)
 text(c,'AGROEDGE',margin,H-150,112,'Helvetica-Bold','#ffffff')
 para(c,'Offline AI-assisted crop-leaf screening and scouting',margin,H-195,W-2*margin,56,65,'#ffffff','Helvetica-Bold')
-text(c,'Alexandru Arhirii  |  Orizont  |  Solo entry  |  Information Technology',margin,H-352,33,'Helvetica','#e4f4ea')
+text(c,'Alexandru Arhirii  |  Orizont  |  Solo entry  |  Supervisor: Azamat Jauysh',margin,H-352,33,'Helvetica','#e4f4ea')
 text(c,'Preliminary measured results · 23 December 2026',margin,H-416,29,'Helvetica','#b5dec8')
 # Metric cards
 card_top=H-550; card_h=245

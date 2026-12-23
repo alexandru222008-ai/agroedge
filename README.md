@@ -157,4 +157,4 @@ See [docs/REFERENCES.md](docs/REFERENCES.md) for dataset, architecture, software
 - [Bootstrap confidence intervals](results/preliminary/bootstrap_summary.json) and [measured trade-offs](results/preliminary/plots/model_tradeoffs.png); these were computed from the Dec 22 saved evidence, not new training.
 - [Three demo images with attribution](demo/README.md) are available in the app. The MobileNet checkpoint is included. Install the other two independently retained checkpoints at their existing paths to use their selectors.
 - [Updated logbook](docs/LOGBOOK_TEMPLATE.md), [bilingual pitch](docs/PITCH_3_MINUTES_DRAFT.md), [oral defense notes](docs/DEFENSE_NOTES.md).
-- Full-data training / static ONNX INT8 / ≥120 timed runs remain necessary for final validation; do not call the current results final. The supervisor's name has not been supplied. The institution is Orizont; participant Alexandru Arhirii is competing solo.
+- Full-data training / static ONNX INT8 / ≥120 timed runs remain necessary for final validation; do not call the current results final. Supervisor: Azamat Jauysh. The institution is Orizont; participant Alexandru Arhirii is competing solo.
