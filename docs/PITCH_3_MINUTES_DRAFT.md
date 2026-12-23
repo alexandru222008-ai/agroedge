@@ -1,39 +1,29 @@
-# AgroEdge — 3-minute pitch draft
+# AgroEdge — bilingual three-minute pitch (preliminary measured results)
 
-**Status:** Pre-results draft. Update the results and conclusion after the experiments; do not imply that planned experiments have already succeeded.
+## English
 
-## English version
+Hello, I am Alexandru Arhirii from Orizont. My project, AgroEdge, investigates offline AI for preliminary crop-leaf screening and field scouting. A farmer may need to inspect many leaves in areas with limited internet access. The system flags possible conditions for human review, rather than prescribing treatment.
 
-Hello. My project is called AgroEdge. It explores how offline artificial intelligence could support preliminary crop-leaf screening and help farmers organize field scouting.
+I compared MobileNetV3-Small, ResNet18 and EfficientNet-B0 on 38 PlantVillage classes. The preliminary experiment used 1,824 training images, 456 validation images and 608 held-out test images. Recorded leaf groups did not overlap across these splits. Each pretrained backbone was frozen and its classifier was trained for three epochs on a Tesla T4.
 
-A farmer may have many plants to inspect, and internet access in agricultural areas may be limited. My idea is to investigate whether a compact image-classification model can analyze a leaf photograph locally and provide a preliminary signal about which plants may need closer inspection.
+MobileNetV3-Small provided the best preliminary accuracy, 90.625%, and macro-F1, 0.9026. Its FP32 median CPU inference time was 9.295 milliseconds, compared with 74.907 for ResNet18 and 34.524 for EfficientNet-B0. Dynamic INT8 reduced MobileNet's serialized state size by 29.60% without lowering its macro-F1. Because our preliminary latency benchmark used only 30 images, and the change from 9.295 to 9.256 milliseconds is tiny, I cannot claim a reliable speed improvement. Static INT8 is a separate hypothesis that still requires execution.
 
-I am comparing three convolutional neural network architectures: MobileNetV3-Small, ResNet18, and EfficientNet-B0. I use the PlantVillage image dataset. To reduce data leakage, the experiment preserves the leaf-grouped test partition and creates a group-aware validation split using leaf identifiers. Data augmentation is applied only to the training data.
+The app contains local inference, an image upload and camera, demo images, a scouting log and an economic calculator. Published Moldovan advisory data suggest a general spray cost of 500 to 800 lei per hectare. Using a 650 lei midpoint and the 2026 minimum hourly wage, a hypothetical ten-hectare scenario with eight additional hours and an assumed 15% reduction gives an operating difference of 676.76 lei. This assumes independent agronomic approval; it is not measured savings or a recommendation.
 
-The project evaluates accuracy and macro-F1, but performance is not the only goal. I also compare model size and CPU inference latency. The repository includes both dynamic quantization and an ONNX Runtime static INT8 post-training quantization experiment. The quantized models are evaluated on the same held-out test data so that any loss in classification quality can be measured.
+The most important limitations are the balanced subset, controlled PlantVillage images, weak tomato-class recall and the uncompleted full-data and static INT8 experiments. My next step is to run full fine-tuning, test static quantization on training-only calibration and held-out evaluation, and validate independently on local farms.
 
-AgroEdge also includes a prototype application with image upload, camera capture, local model selection, and a scouting log. Its economic calculator is designed for transparent scenarios using locally verified costs.
+AgroEdge is a research prototype. ChatGPT assisted software and documentation development, and I am responsible for explaining and independently verifying the work. Thank you.
 
-An important limitation is that PlantVillage images do not represent every crop variety, camera, lighting condition, or disease situation found in Moldovan fields. Therefore, AgroEdge is a preliminary screening aid, not a confirmed diagnosis or a pesticide recommendation. Local validation with independent samples and qualified expert labels is necessary.
+## Română
 
-After running the experiments, I will present the measured results, explain whether the hypotheses were supported, and discuss the limitations and next steps.
+Bună ziua, sunt Alexandru Arhirii, de la Orizont. Proiectul meu, AgroEdge, cercetează utilizarea inteligenței artificiale fără internet pentru examinarea preliminară a frunzelor și monitorizarea culturilor. Aplicația oferă un semnal pentru verificarea de către un specialist, nu un diagnostic definitiv și nu o recomandare de tratament.
 
-Thank you.
+Am comparat MobileNetV3-Small, ResNet18 și EfficientNet-B0 pe 38 de clase PlantVillage. Experimentul preliminar a utilizat 1.824 imagini de antrenare, 456 de validare și 608 de testare. Grupurile de frunze înregistrate nu se suprapun între partiții. Rețelele preantrenate au fost înghețate, iar clasificatoarele au fost antrenate timp de trei epoci pe un Tesla T4.
 
-## Romanian version
+MobileNetV3-Small a obținut cea mai mare acuratețe preliminară, 90,625%, și macro-F1 de 0,9026. Timpul median FP32 pe procesor a fost de 9,295 milisecunde. Cuantizarea dinamică INT8 a redus dimensiunea stării serializate cu 29,60%, fără reducerea macro-F1. Diferența de latență este prea mică pentru a demonstra o accelerare, iar testul a folosit doar 30 de imagini. Cuantizarea statică INT8 rămâne o ipoteză de testat.
 
-Bună ziua. Proiectul meu se numește AgroEdge. Acesta explorează modul în care inteligența artificială, utilizată fără conexiune la internet, ar putea sprijini examinarea preliminară a frunzelor și organizarea activităților de monitorizare a culturilor agricole.
+Aplicația include analiza locală, încărcarea și captarea imaginilor, exemple și un registru de observații. Pe baza estimării publicate în Moldova de 500–800 lei pe hectar pentru o stropire și a salariului minim orar, un scenariu ipotetic de zece hectare, cu opt ore de monitorizare suplimentară și o reducere presupusă de 15%, oferă o diferență operațională de 676,76 lei. Aceasta nu este o economie observată în teren și nu justifică reducerea tratamentelor.
 
-Un agricultor poate avea multe plante de verificat, iar accesul la internet în unele zone agricole poate fi limitat. Ideea proiectului este de a cerceta dacă un model compact de clasificare a imaginilor poate analiza local fotografia unei frunze și poate oferi un semnal preliminar privind plantele care necesită o examinare mai atentă.
+Rezultatele provin dintr-un subset echilibrat, nu din fermele Moldovei. Două clase de tomate au avut sensibilitate redusă. Urmează antrenarea completă, testarea statică INT8 cu calibrare doar pe setul de antrenare și validarea locală independentă.
 
-Compar trei arhitecturi de rețele neuronale convoluționale: MobileNetV3-Small, ResNet18 și EfficientNet-B0. Utilizez setul de imagini PlantVillage. Pentru a reduce riscul de scurgere a datelor, păstrez partiția de test grupată după frunză și creez o partiție de validare care ține cont de identificatorii frunzelor. Augmentarea imaginilor se aplică numai datelor de antrenare.
-
-Proiectul evaluează acuratețea și macro-F1, dar urmărește și dimensiunea modelului și timpul de inferență pe procesor. Include experimente de cuantizare dinamică și cuantizare statică INT8 prin ONNX Runtime. Modelele cuantizate sunt evaluate pe aceleași date de test, pentru a măsura eventualele pierderi de calitate.
-
-Aplicația AgroEdge include încărcarea unei imagini, captarea fotografiilor cu camera, selectarea unui model local și un registru de observații. Calculatorul economic permite realizarea unor scenarii transparente, folosind costuri verificate local.
-
-O limitare importantă este că imaginile PlantVillage nu reprezintă toate soiurile, camerele, condițiile de iluminare sau bolile întâlnite în câmpurile din Republica Moldova. Prin urmare, AgroEdge este un instrument preliminar de orientare, nu un diagnostic confirmat și nu oferă recomandări de pesticide. Este necesară validarea locală pe imagini independente, etichetate de specialiști.
-
-După executarea experimentelor, voi prezenta rezultatele măsurate, voi explica dacă ipotezele au fost confirmate și voi discuta limitele și pașii următori.
-
-Vă mulțumesc.
+AgroEdge este un prototip de cercetare. ChatGPT a asistat elaborarea codului și documentației; responsabilitatea verificării și prezentării îmi aparține. Vă mulțumesc.

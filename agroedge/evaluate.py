@@ -23,6 +23,8 @@ def main():
 
     ck = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
     ds = ManifestDataset(Path(args.split) / "manifest.json", "test")
+    if ds.classes != ck["classes"]:
+        raise SystemExit("Checkpoint and test manifest class orders differ.")
     if not len(ds):
         raise SystemExit("Test split is empty.")
     model = build_model(ck["model_name"], len(ck["classes"]), pretrained=False)

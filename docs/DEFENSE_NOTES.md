@@ -21,3 +21,10 @@
 - What work did you personally design, implement, test, and interpret?
 
 Never memorize unsupported numbers. If an experiment has not been run, say so and explain the planned method.
+
+## Sprint review: three specific questions
+- Why MobileNet shrank more than ResNet: dynamic quantization replaces supported Linear-layer weights with packed int8 weights; a larger share of MobileNetV3-Small's serialized parameters is in its classifier's Linear layers, while ResNet18 has a small final Linear head and most of its parameters in FP32 convolution layers. This explains the state-size difference (29.60% vs 0.13%), not a measured RAM or power saving.
+- Why poor recall of the two tomato classes? The stored test metrics show 7 of 16 correct for each. Similar visible symptoms, the small frozen-backbone training set, class variation and dataset limitations are plausible causes, not proven causal findings. Inspect the confusion matrix and example images; improve via training/validation only rather than tuning to test labels.
+- How calibration avoids test leakage: export the validation-selected FP32 checkpoint; use deterministic training-split images to estimate activation ranges, excluding all test examples. Keep held-out test data exclusively for one final evaluation and timing, not for calibration, model selection or threshold tuning.
+- Why no p95 for the preliminary run? Only medians were saved; p95 requires raw samples. New benchmark scripts insist on ≥120 runs and save samples. Do not infer it from a median.
+- Why not pruning now? Structured pruning changes network channels/architecture and potentially necessitates retraining. The current experiment isolates quantization; pruning is out of scope of the measured experiment.

@@ -110,9 +110,9 @@ The app supports upload or camera capture and loads only local checkpoints. The 
 
 ## 8. Economic scenario
 
-The calculator uses user-entered assumptions for area, treatment cost, baseline treated fraction, hypothetical treated fraction, scouting cost, and other incremental costs. It calculates a mathematical scenario and net difference.
+The calculator includes published Moldovan general cost proxies and editable assumptions for area, treatment fractions, labour cost, device purchase and operation count. It calculates a mathematical scenario and net difference.
 
-This is not measured savings, verified ROI, or proof that treatment can safely be restricted. Obtain dated local quotations/invoices and qualified agronomic advice. Do not insert guessed Moldovan costs or present a hypothetical scenario as a field result.
+This is not measured savings, verified ROI, or proof that treatment can safely be restricted. Obtain dated local quotations/invoices and qualified agronomic advice. The published proxy and openly hypothetical assumptions are not crop-specific invoices or a field result.
 
 ## 9. Scientific integrity and limitations
 
@@ -127,7 +127,7 @@ This is not measured savings, verified ROI, or proof that treatment can safely b
 ## 10. Competition documents and next steps
 
 - [Research plan](docs/RESEARCH_PLAN.md)
-- [Abstract draft](docs/ABSTRACT_TEMPLATE.md) — complete results only after the experiments.
+- [Abstract draft](docs/ABSTRACT_TEMPLATE.md) — preliminary results; revise after full experiments.
 - [Laboratory logbook](docs/LOGBOOK_TEMPLATE.md) — includes a dated engineering-change entry; append future entries on the day work occurs.
 - [References and AI assistance disclosure](docs/REFERENCES.md)
 - [Economic methodology](docs/ROI_METHOD.md)
@@ -150,3 +150,11 @@ Passing software tests checks only the covered code paths. It does not validate 
 ## 12. Attribution
 
 See [docs/REFERENCES.md](docs/REFERENCES.md) for dataset, architecture, software, and AI assistance attribution.
+
+## 13. December 23 resubmission package (preliminary results)
+- [Moldovan economic evidence, scenario and alternative comparison](docs/ROI_METHOD.md).
+- [Two-page preliminary abstract](docs/deliverables/AgroEdge_Abstract.pdf), [single-page visual annex](docs/deliverables/AgroEdge_Visual_Annex.pdf), [A0 print poster](docs/deliverables/AgroEdge_Poster_A0.pdf).
+- [Bootstrap confidence intervals](results/preliminary/bootstrap_summary.json) and [measured trade-offs](results/preliminary/plots/model_tradeoffs.png); these were computed from the Dec 22 saved evidence, not new training.
+- [Three demo images with attribution](demo/README.md) are available in the app. The MobileNet checkpoint is included. Install the other two independently retained checkpoints at their existing paths to use their selectors.
+- [Updated logbook](docs/LOGBOOK_TEMPLATE.md), [bilingual pitch](docs/PITCH_3_MINUTES_DRAFT.md), [oral defense notes](docs/DEFENSE_NOTES.md).
+- Full-data training / static ONNX INT8 / ≥120 timed runs remain necessary for final validation; do not call the current results final. The supervisor's name has not been supplied. The institution is Orizont; participant Alexandru Arhirii is competing solo.

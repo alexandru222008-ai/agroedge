@@ -1,0 +1,26 @@
+{
+  "mobilenet_v3_small": {
+    "estimate": 0.9025964172231634,
+    "lower_95": 0.8759962914513305,
+    "upper_95": 0.9230586749354255,
+    "resamples": 5000,
+    "method": "Percentile bootstrap over individual images; not group-aware.",
+    "source": "Reconstructed true/predicted pairs from the Dec 22 saved confusion matrix; no new inference."
+  },
+  "resnet18": {
+    "estimate": 0.8586606884716453,
+    "lower_95": 0.8261929184812737,
+    "upper_95": 0.8823290676819437,
+    "resamples": 5000,
+    "method": "Percentile bootstrap over individual images; not group-aware.",
+    "source": "Reconstructed true/predicted pairs from the Dec 22 saved confusion matrix; no new inference."
+  },
+  "efficientnet_b0": {
+    "estimate": 0.8989638592194,
+    "lower_95": 0.871343968707232,
+    "upper_95": 0.9191355146584139,
+    "resamples": 5000,
+    "method": "Percentile bootstrap over individual images; not group-aware.",
+    "source": "Reconstructed true/predicted pairs from the Dec 22 saved confusion matrix; no new inference."
+  }
+}

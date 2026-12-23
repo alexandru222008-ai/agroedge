@@ -23,3 +23,16 @@ def calculate(s: Scenario) -> dict:
       "net_saving":round(net,2),"saving_percent":round(net/baseline*100,2) if baseline else None,
       "roi_percent":round(net/incremental*100,2) if incremental else None,
       "warning":"Scenario arithmetic only; not proof of safe treatment reduction or measured savings."}
+
+def device_payback(net_per_operation: float, device_cost: float, operations: int) -> dict:
+    """Model capital recovery separately from operating costs."""
+    import math
+    if not math.isfinite(net_per_operation) or not math.isfinite(device_cost) or device_cost < 0 or operations < 1:
+        raise ValueError("Use finite values, nonnegative device cost and positive operation count.")
+    net = operations * net_per_operation - device_cost
+    return {
+        "payback_operations": math.ceil(device_cost / net_per_operation)
+        if device_cost > 0 and net_per_operation > 0 else None,
+        "net_after_device": round(net, 2),
+        "hardware_roi_percent": round(100 * net / device_cost, 2) if device_cost else None,
+    }

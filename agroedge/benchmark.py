@@ -7,6 +7,7 @@ import argparse
 import json
 import platform
 import statistics
+import math
 import time
 from pathlib import Path
 
@@ -50,8 +51,10 @@ def measure_real_images(model, images, runs):
     return {
         "runs": runs,
         "median_ms": statistics.median(samples),
-        "p95_ms": ordered[min(len(ordered) - 1, int(0.95 * len(ordered)))],
+        "p95_ms": ordered[math.ceil(0.95 * len(ordered)) - 1],
         "mean_ms": statistics.mean(samples),
+        "p95_method": "nearest rank",
+        "samples_ms": samples,
     }
 
 
@@ -68,8 +71,8 @@ def main():
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=32)
     args = parser.parse_args()
-    if args.runs < 100:
-        raise SystemExit("Use at least 100 measured runs.")
+    if args.runs < 120:
+        raise SystemExit("Use at least 120 measured runs.")
     if args.threads < 1 or args.batch_size < 1:
         raise SystemExit("threads and batch-size must be positive.")
 

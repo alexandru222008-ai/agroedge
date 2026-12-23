@@ -22,6 +22,8 @@ def main():
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--output-dir", default="artifacts")
+    p.add_argument("--resume", action="store_true", help="Resume from last complete epoch in output directory")
     args = p.parse_args()
     if args.epochs < 1 or args.batch_size < 1 or args.lr <= 0:
         raise SystemExit("epochs, batch size, and learning rate must be positive.")
@@ -39,11 +41,25 @@ def main():
     model = build_model(args.model, len(train.classes)).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr)
     loss_fn = nn.CrossEntropyLoss()
-    out = Path("artifacts") / args.model
+    out = Path(args.output_dir) / args.model
     out.mkdir(parents=True, exist_ok=True)
     best = float("inf")
     history = []
-    for epoch in range(1, args.epochs + 1):
+    start_epoch = 1
+    config = {"model": args.model, "seed": args.seed, "batch_size": args.batch_size,
+              "learning_rate": args.lr, "classes": train.classes,
+              "manifest_sha256": __import__("hashlib").sha256(manifest.read_bytes()).hexdigest()}
+    resume_path = out / "last_training_state.pt"
+    if args.resume and resume_path.exists():
+        state = torch.load(resume_path, map_location=device, weights_only=False)
+        if state["config"] != config:
+            raise SystemExit("Resume configuration/dataset differs; use a new output directory.")
+        model.load_state_dict(state["model"])
+        opt.load_state_dict(state["optimizer"])
+        best, history = state["best"], state["history"]
+        start_epoch = state["epoch"] + 1
+        print("Resuming at epoch", start_epoch, flush=True)
+    for epoch in range(start_epoch, args.epochs + 1):
         model.train()
         total = correct = 0
         loss_sum = 0.0
@@ -77,6 +93,12 @@ def main():
             torch.save({"model_name": args.model, "state_dict": model.cpu().state_dict(),
                         "classes": train.classes, "seed": args.seed}, out / "best.pt")
             model.to(device)
+        # Save after each completed epoch; atomic replacement avoids a truncated resume checkpoint.
+        temp = out / "last_training_state.tmp"
+        torch.save({"epoch": epoch, "model": model.state_dict(), "optimizer": opt.state_dict(),
+                    "best": best, "history": history, "config": config}, temp)
+        temp.replace(resume_path)
+        (out / "history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
     (out / "classes.json").write_text(json.dumps(train.classes, indent=2), encoding="utf-8")
     (out / "history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
     (out / "training_config.json").write_text(json.dumps({

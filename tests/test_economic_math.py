@@ -25,3 +25,14 @@ def test_negative_area_is_rejected():
 def test_treatment_fraction_out_of_range_is_rejected():
     with pytest.raises(ValueError):
         calculate(Scenario(1, 1.1, 0.2, 10))
+
+def test_moldova_proxy_scenario_and_device_payback():
+    from agroedge.economics import device_payback
+    result = calculate(Scenario(10, 1.0, 0.85, 650, 8 * 37.28))
+    assert result["net_saving"] == 676.76
+    capital = device_payback(result["net_saving"], 7990, 12)
+    assert capital == {"payback_operations": 12, "net_after_device": 131.12, "hardware_roi_percent": 1.64}
+
+def test_no_positive_operating_difference_no_payback():
+    from agroedge.economics import device_payback
+    assert device_payback(-298.24, 7990, 1)["payback_operations"] is None

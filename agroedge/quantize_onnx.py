@@ -8,6 +8,7 @@ import argparse
 import json
 import platform
 import statistics
+import math
 import time
 from pathlib import Path
 
@@ -15,7 +16,7 @@ import numpy as np
 import onnxruntime as ort
 import torch
 from sklearn.metrics import accuracy_score, f1_score
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Subset
 
 from .data import ManifestDataset
 from .models import build_model
@@ -73,8 +74,10 @@ def measure_latency(session, dataset, runs):
     return {
         "runs": runs,
         "median_ms": statistics.median(samples),
-        "p95_ms": ordered[min(len(ordered) - 1, int(0.95 * len(ordered)))],
+        "p95_ms": ordered[math.ceil(0.95 * len(ordered)) - 1],
         "mean_ms": statistics.mean(samples),
+        "p95_method": "nearest rank",
+        "samples_ms": samples,
     }
 
 
@@ -86,8 +89,8 @@ def main():
     parser.add_argument("--calibration-samples", type=int, default=500)
     parser.add_argument("--threads", type=int, default=1)
     args = parser.parse_args()
-    if args.runs < 100 or args.calibration_samples < 1 or args.threads < 1:
-        raise SystemExit("runs must be >=100; calibration-samples and threads must be positive.")
+    if args.runs < 120 or args.calibration_samples < 1 or args.threads < 1:
+        raise SystemExit("runs must be >=120; calibration-samples and threads must be positive.")
 
     checkpoint_path = Path(args.checkpoint)
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
@@ -115,7 +118,10 @@ def main():
     from onnxruntime.quantization import (
         CalibrationMethod, QuantFormat, QuantType, quantize_static
     )
-    reader = CalibrationReader(train, batch_size=1, max_samples=args.calibration_samples)
+    # Seeded random calibration sample from TRAIN ONLY, rather than first 500
+    # potentially class-ordered manifest rows.
+    indexes = np.random.default_rng(42).choice(len(train), min(len(train), args.calibration_samples), replace=False).tolist()
+    reader = CalibrationReader(Subset(train, indexes), batch_size=1, max_samples=args.calibration_samples)
     quantize_static(
         str(fp32_path), str(int8_path), reader,
         quant_format=QuantFormat.QDQ,
@@ -140,7 +146,7 @@ def main():
         "model": checkpoint["model_name"],
         "method": "ONNX Runtime static post-training quantization, QDQ, per-channel weights",
         "calibration": {"split": "train", "samples_requested": args.calibration_samples,
-                        "augmentation": False},
+                        "samples_used": reader.seen, "sampling_seed": 42, "augmentation": False},
         "test_evaluation": {
             "fp32_onnx": fp_metrics,
             "static_int8_onnx": int8_metrics,

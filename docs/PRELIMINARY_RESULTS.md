@@ -44,3 +44,12 @@ The exact [MobileNetV3-Small checkpoint](../artifacts/mobilenet_v3_small/best.pt
 ## Remaining scientific work
 
 The experiment is a balanced subset and does not estimate disease prevalence or performance in Moldovan fields. The full 8-epoch fine-tuning run was interrupted before completion; full-data validation and static ONNX INT8 are not completed. No economic savings, treatment efficacy, or local field claims have been measured. These preliminary results support further testing, not a deployment or diagnosis claim.
+
+## 23 December 2026 — Secondary analysis (no new training)
+Image-level 95% percentile bootstrap intervals (5,000 resamples, seed 42), reconstructed from stored true/predicted counts:
+- MobileNetV3-Small: 0.8760–0.9231
+- ResNet18: 0.8262–0.8823
+- EfficientNet-B0: 0.8713–0.9191
+
+These are not group-aware or field confidence intervals. See [bootstrap summary](../results/preliminary/bootstrap_summary.json), [loss curves](../results/preliminary/plots/loss_curves.png), [trade-offs](../results/preliminary/plots/model_tradeoffs.png), and confusion matrices for [MobileNet](../results/preliminary/plots/mobilenet_v3_small_confusion.png), [ResNet](../results/preliminary/plots/resnet18_confusion.png), and [EfficientNet](../results/preliminary/plots/efficientnet_b0_confusion.png). [Class ID key](../results/preliminary/plots/class_key.txt). The original timing sample values were not saved, so p95 cannot be reconstructed. Static INT8 remains unexecuted and no static bars are plotted.
+The original test_metrics.json files are unchanged to preserve archive SHA-256 checksums. Derived files named test_metrics_with_bootstrap.json contain the reconstructed statistics. The original raw timing data are not available.

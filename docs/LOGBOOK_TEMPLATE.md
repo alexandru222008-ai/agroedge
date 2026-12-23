@@ -1,8 +1,9 @@
 # Laboratory logbook — AgroEdge
 
 **Researcher:** Alexandru Arhirii  
-**Institution:** To be completed by the student  
-**Supervisor:** To be completed by the student
+**Institution:** Orizont (as supplied by Alexandru)    
+**Supervisor:** Name not yet supplied  
+**Team:** Solo
 
 > Entries must be added on the actual date work is performed. Never backdate, invent experiments, or copy planned work into completed work. Attach raw outputs, screenshots, dataset manifests, and commit hashes.
 
@@ -20,10 +21,26 @@
 - **Git commit:** See the repository's commit history for the changes made on this date.
 - **Supervisor review / signature:** Pending.
 
-## Planned milestones — not completed results
-1. Audit the dataset revision, license, class counts, and split integrity.
-2. Execute the three training runs and preserve logs/checkpoints.
-3. Evaluate all three models on the held-out test split.
+## 2026-12-22 — Preliminary Colab run (entry reconstructed 2026-12-23 from saved evidence)
+- Objective: establish an initial three-architecture comparison on PlantVillage.
+- Procedure: Tesla T4, seed 42, frozen pretrained backbones, three epochs; 38 classes, 1,824 training / 456 validation / 608 test images; zero overlap of recorded leaf IDs across sampled splits; validation-loss checkpoint selection.
+- Results: MobileNetV3-Small accuracy 90.625%, macro-F1 0.902596, 9.295 ms median CPU FP32 (30 images); ResNet18 86.349%, 0.858661, 74.907 ms; EfficientNet-B0 89.967%, 0.898964, 34.524 ms. Linear-only dynamic quantization reduced MobileNet's serialized weights by 29.60%, with unchanged macro-F1.
+- Evidence: [experiment report](PRELIMINARY_RESULTS.md), [configuration](../results/preliminary/experiment.json), [checksums](../results/preliminary/artifact_checksums.json), [raw comparison](../results/preliminary/comparison.csv).
+- Limitation: full-data run was interrupted; no static INT8 or field validation occurred. Latency N=30 does not meet the final rubric. Do not infer pesticide savings.
+- Supervisor review: not yet recorded.
+
+## 2026-12-23 — Analysis and competition package (AI-assisted)
+- Reconstructed the true/predicted class pairs from each saved 38×38 confusion matrix. Recomputed macro-F1 and 5,000-resample image-level 95% bootstrap intervals (seed 42); plotted raw loss curves, confusion matrices and FP32 vs dynamic INT8 comparisons.
+- Added published Moldovan cost sources (CCAR, MAIA, government decision, NBM and vendor pricing), transparent sensitivity analysis, indicative hardware cost and payback calculator, and alternatives comparison; no local invoices or savings measurements collected.
+- Updated app interface, sample photos and research documents; increased benchmark minimum to 120 runs and preserved raw timing samples in future reports. Static quantization and full-data results remain unexecuted.
+- Manual economics assertions and Python compilation succeeded in a CPU-only environment. ML runtime tests were not possible here (PyTorch/ONNX Runtime unavailable).
+- Student must verify and understand changes; AI assistance disclosed in REFERENCES.md.
+- Supervisor review: not yet recorded.
+
+## Remaining milestones — not completed results
+1. Independently reproduce full-data training and preserve logs/checkpoints.
+2. Audit full-data split integrity and dataset license.
+3. Evaluate full-data models on the held-out test split.
 4. Run dynamic and static INT8 benchmarks; inspect warnings, operator coverage, and the actual size/latency/F1 trade-off.
 5. Validate predictions on an independent, locally collected dataset with qualified expert labels if possible.
 6. Obtain dated local agricultural cost quotations and calculate a clearly labelled scenario.
