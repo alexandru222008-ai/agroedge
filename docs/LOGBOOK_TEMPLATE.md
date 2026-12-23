@@ -74,3 +74,6 @@
 - The experiment was still running when this entry was prepared. No new accuracy, p95 or static INT8 result is claimed. Record actual completion separately.
 - Added AI-assisted full research paper with preliminary findings, PDF renderer and an evidence-driven final deliverable generator. Tested the renderer with isolated synthetic fixtures solely for layout and safeguards, not scientific evidence.
 - Student and supervisor must review the actual outputs, explain the independent student contributions and complete the genuine post-run entry; no quotation or agronomist interview was collected.
+
+## 2026-12-23 — Optimized full-data run preparation
+- Student requested faster execution and approved restarting the unfinished first training epoch. Optimized configuration uses batch size 32, CUDA AMP with gradient scaling, parallel DataLoader workers, pinned memory and device-resident metric accumulation. Full dataset, eight epochs per architecture and validation/test protocol are retained. Use a distinct output directory; do not combine partial artifacts. Actual speedup and results must be verified after execution.

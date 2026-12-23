@@ -21,7 +21,7 @@ from pathlib import Path
 import subprocess, sys, shutil
 subprocess.run(["git", "-C", "/content/aquaguards", "pull", "--ff-only"], check=True)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "reportlab"], check=True)
-root = Path("/content/agroedge_full_artifacts")
+root = Path("/content/agroedge_fast_artifacts")  # optimized-run folder
 manifest = Path("/content/agroedge_data/splits/manifest.json")
 shutil.copy2(manifest, root / "manifest.json")
 subprocess.run([sys.executable, "docs/finalize_results.py",
@@ -45,3 +45,7 @@ If a runtime disconnects, only checkpoints persisted outside ephemeral runtime s
 - Commit the measured reports, charts and updated final documents, preserving the original preliminary evidence.
 - Obtain a real dated local quotation/consultation if possible. Ask the provider to itemize spraying cost per hectare, labour, chemicals, machinery, transport and VAT, and clarify crop and date. Keep the quote and permission to cite it. Do not invent one.
 - Practice independently explaining the preprocessing, group split, macro-F1, confusion matrix, dynamic vs static quantization, calibration, p95 and H1 outcome. The student should make a small live change themselves.
+
+## Optimized full-data training configuration
+
+At the student’s request, the unfinished first epoch of the initial run was selected for restart using a separate full-data output directory. The optimized protocol retains all images, all three architectures, eight epochs per architecture, the same seed, augmentation and learning rate; the batch size increases from 16 to 32. CUDA AMP (float16 autocast with gradient scaling), two DataLoader workers, pinned memory, channels-last tensors and asynchronous transfers are used to improve throughput. Validation and test inference remain FP32. CuDNN kernel selection may vary despite the seed. Progress is printed every 200 training batches. No speedup ratio is claimed until actual timings are observed, and the revised run must not be combined with earlier partial artifacts. The final logbook must record the restart and actual duration.
