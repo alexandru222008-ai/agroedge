@@ -46,7 +46,11 @@ def main():
             "dynamic_int8_size_bytes": dsizes.get("dynamic_int8", ""),
             "dynamic_size_reduction_percent": dynamic.get("size_reduction_percent", ""),
             "dynamic_fp32_median_ms": dfpl.get("median_ms", ""),
+            "dynamic_fp32_p95_ms": dfpl.get("p95_ms", ""),
+            "dynamic_fp32_runs": dfpl.get("runs", ""),
             "dynamic_int8_median_ms": dql.get("median_ms", ""),
+            "dynamic_int8_p95_ms": dql.get("p95_ms", ""),
+            "dynamic_int8_runs": dql.get("runs", ""),
             "static_int8_fp32_onnx_macro_f1": sfp.get("macro_f1", ""),
             "static_int8_macro_f1": sq.get("macro_f1", ""),
             "static_macro_f1_drop": stest.get("macro_f1_drop", ""),
@@ -54,7 +58,11 @@ def main():
             "static_int8_onnx_size_bytes": ssizes.get("static_int8_onnx", ""),
             "static_size_reduction_percent": static.get("size_reduction_percent", ""),
             "static_fp32_onnx_median_ms": sfpl.get("median_ms", ""),
+            "static_fp32_onnx_p95_ms": sfpl.get("p95_ms", ""),
+            "static_fp32_onnx_runs": sfpl.get("runs", ""),
             "static_int8_median_ms": sql.get("median_ms", ""),
+            "static_int8_p95_ms": sql.get("p95_ms", ""),
+            "static_int8_runs": sql.get("runs", ""),
             "static_quantization_method": static.get("method", ""),
         })
     root.mkdir(parents=True, exist_ok=True)
@@ -68,3 +76,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

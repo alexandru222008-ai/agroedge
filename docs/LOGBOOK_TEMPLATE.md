@@ -65,3 +65,12 @@
 - Decision / next step:
 - Git commit hash:
 - Supervisor review / signature:
+
+
+## 2026-12-23 — Full-data Colab run initiated; stand-folder draft (AI-assisted)
+
+- Objective: execute the previously planned full dataset training, held-out evaluation and both compression benchmarks.
+- Observed in Colab: Tesla T4 GPU, CUDA available, PyTorch 2.14.1+cu130 and torchvision 0.29.1+cu130. Metadata loaded: 43,596 upstream training rows and 10,709 test rows. Excluded 290 overlapping recorded training rows. Final manifest split: 36,736 train / 6,570 validation / 10,709 test. Archive extraction completed; MobileNetV3-Small training started.
+- The experiment was still running when this entry was prepared. No new accuracy, p95 or static INT8 result is claimed. Record actual completion separately.
+- Added AI-assisted full research paper with preliminary findings, PDF renderer and an evidence-driven final deliverable generator. Tested the renderer with isolated synthetic fixtures solely for layout and safeguards, not scientific evidence.
+- Student and supervisor must review the actual outputs, explain the independent student contributions and complete the genuine post-run entry; no quotation or agronomist interview was collected.

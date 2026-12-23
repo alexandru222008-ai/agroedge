@@ -33,3 +33,7 @@ Do not describe AI-generated code or text as personally authored without disclos
 
 ## 23 December 2026 AI-assisted revision
 ChatGPT assisted in calculating bootstrap intervals from recorded confusion matrices, creating plots and preliminary competition documents, revising the economic calculator with published Moldova sources, adding demo images and refining benchmark code. See [ROI_METHOD.md](ROI_METHOD.md) for local economic sources and [demo attribution](../demo/README.md). The student is responsible for independent review, discussion and oral defense. No new GPU training or static INT8 run occurred.
+
+
+## 23 December 2026 — Full-run initiation and paper
+ChatGPT assisted beginning the full-data Colab notebook in a T4 runtime, drafting the stand-folder research paper, and implementing verification and regeneration of final deliverables using measured run artifacts. The GPU session successfully prepared the full dataset and began training. Completion and real H1/benchmark results were not yet observed at the time of this entry. The document renderer was exercised with isolated synthetic fixture data only; those fixtures are not experimental results. Student review and independent defense remain required.

@@ -158,3 +158,12 @@ See [docs/REFERENCES.md](docs/REFERENCES.md) for dataset, architecture, software
 - [Three demo images with attribution](demo/README.md) are available in the app. The MobileNet checkpoint is included. Install the other two independently retained checkpoints at their existing paths to use their selectors.
 - [Updated logbook](docs/LOGBOOK_TEMPLATE.md), [bilingual pitch](docs/PITCH_3_MINUTES_DRAFT.md), [oral defense notes](docs/DEFENSE_NOTES.md).
 - Full-data training / static ONNX INT8 / ≥120 timed runs remain necessary for final validation; do not call the current results final. Supervisor: Azamat Jauysh. The institution is Orizont; participant Alexandru Arhirii is competing solo.
+
+
+## Full-data experiment and stand-folder paper (23 December 2026 update)
+
+The full-data Colab notebook has been started on a Tesla T4, successfully prepared 36,736 training / 6,570 validation / 10,709 test images, and began training MobileNetV3-Small. **This is an in-progress experiment, not a completed result.** Final accuracy, static INT8 H1 outcome, and 120-run latency reports must be verified before announcing completion.
+
+- [Full research paper (PDF)](docs/deliverables/AgroEdge_Full_Research_Paper.pdf) and [editable source](docs/FULL_RESEARCH_PAPER.md) — based on the measured preliminary study pending full results.
+- [Final-run instructions and continuation cell](docs/FINAL_RUN.md) — including how to package the already-running Colab notebook.
+- [Evidence-driven finalizer](docs/finalize_results.py) — generates final figures, PDF deliverables, pitch, run summary and complete comparison from verified full-data artifacts. It refuses incomplete reports.
