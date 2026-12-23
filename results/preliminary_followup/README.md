@@ -1,0 +1,7 @@
+# December 23, 2026 — preliminary-checkpoint quantization follow-up
+
+This is a new **executed** CPU deployment experiment using the unchanged original MobileNetV3-Small preliminary checkpoint (SHA-256 `07c92d365f831748a678aec78fbaf850a97e9657f8403767f2c64dfb4baa08bd`), exactly the original 608 held-out images, and 500 seeded samples from the original 1,824-training-image partition for static calibration. The original December 22 files are preserved separately.
+
+All four precision variants have 120 timing samples, median and nearest-rank p95, one CPU thread. Static INT8 QDQ reduces ONNX size from 6,236,849 to 1,888,928 bytes, but the median increases from 3.20 to 4.63 ms and macro-F1 falls from 0.9026 to 0.1299. H1 is not supported for this checkpoint. PyTorch dynamic INT8 preserves macro-F1 (0.9026) but its measured median is 13.86 ms vs 12.80 ms FP32. CPU runtime variability may affect timing. This is not full-data fine-tuning, not field validation, and not the final full-data experiment. Raw report values (including all samples) were checked against the live Colab output. AI-assisted execution and reporting.
+
+The earlier full GPU run disconnected after MobileNet completed eight epochs (observed final validation accuracy 98.34%); the checkpoint was not downloaded and no held-out macro-F1 was verified. Do not treat this observation as a completed full-data test. ResNet18 and EfficientNet-B0 preliminary checkpoint benchmarking was started separately.
